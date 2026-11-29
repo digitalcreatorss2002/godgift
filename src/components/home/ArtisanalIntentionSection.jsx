@@ -6,7 +6,7 @@ export default function ArtisanalIntentionSection() {
   const features = [
     {
       icon: Hammer,
-      title: "JAIPUR HANDCRAFTED",
+      title: "MASTER HANDCRAFTED",
       subtitle: "100% Solid Brass Casting"
     },
     {
@@ -53,7 +53,7 @@ export default function ArtisanalIntentionSection() {
 
           {/* Clean Italic Paragraph */}
           <p className="text-stone-600 italic text-xs sm:text-sm sm:leading-relaxed max-w-2xl mx-auto font-serif">
-            Hand-sculpted idols, antique brass diyas, and authentic puja essentials — each piece crafted by Jaipur master artisans to bring peace, sanctity, and enduring beauty to your home mandir.
+            Hand-sculpted idols, antique brass diyas, and authentic puja essentials — each piece crafted by skilled master artisans to bring peace, sanctity, and enduring beauty to your home mandir.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function ArtisanalIntentionSection() {
           <div className="text-center sm:text-left space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-900/10 text-rose-900 text-[10px] font-bold uppercase tracking-widest">
               <Sparkles className="w-3 h-3 text-rose-800" />
-              <span>Fresh From The Jaipur Workshop</span>
+              <span>Fresh From Our Workshop</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
               Explore God Gift Arts Artifacts

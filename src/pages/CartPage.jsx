@@ -580,7 +580,7 @@ export default function CartPage({
                         required
                         value={checkoutData.city}
                         onChange={handleInputChange}
-                        placeholder="Jaipur / New Delhi"
+                        placeholder="New Delhi"
                         className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-3.5 py-2.5 border border-stone-200 outline-none focus:border-amber-800"
                       />
                     </div>
@@ -592,7 +592,7 @@ export default function CartPage({
                         required
                         value={checkoutData.pincode}
                         onChange={handleInputChange}
-                        placeholder="302001"
+                        placeholder="110014"
                         className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-3.5 py-2.5 border border-stone-200 outline-none focus:border-amber-800"
                       />
                     </div>

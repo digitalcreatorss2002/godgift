@@ -58,7 +58,7 @@ export default function BestsellersPage({ onAddToCart, onQuickView, onToggleWish
         rank: "#2 TOP MURTI",
         rankBg: "bg-[#E2E8F0] text-stone-900 border border-stone-300",
         product: productsList[1] || productsList[0],
-        tagline: "Solid Jaipur Brass Casting"
+        tagline: "Solid Lost-Wax Brass Casting"
       },
       {
         rank: "#3 TEMPLE RITUAL",

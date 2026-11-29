@@ -90,7 +90,7 @@ export default function CorporateGiftingPage({ onNavigate, onAddToCart, onSelect
           </h1>
 
           <p className="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto font-serif italic leading-relaxed">
-            Custom branded velvet hampers, hand-cast solid brass murtis, pure copper thali sets, and Jaipur master artisan heirlooms tailored for festive Diwali, employee appreciation, & VIP client relationships.
+            Custom branded velvet hampers, hand-cast solid brass murtis, pure copper thali sets, and master artisan heirlooms tailored for festive Diwali, employee appreciation, & VIP client relationships.
           </p>
 
           {/* Quick Specs Bar */}
@@ -153,7 +153,7 @@ export default function CorporateGiftingPage({ onNavigate, onAddToCart, onSelect
             </div>
             <h3 className="text-base font-serif font-bold text-stone-900">Handcrafted Heirloom Guarantee</h3>
             <p className="text-xs text-stone-600 leading-relaxed">
-              Every item is handmade by Jaipur master artisans using virgin brass, copper, Makrana marble, or oil on canvas.
+              Every item is handmade by skilled master artisans using virgin brass, copper, Makrana marble, or oil on canvas.
             </p>
           </div>
         </div>

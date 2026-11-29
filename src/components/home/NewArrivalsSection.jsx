@@ -25,7 +25,7 @@ export default function NewArrivalsSection({ onSelectProduct, onAddToCart }) {
             New Arrivals
           </h2>
           <p className="font-serif italic text-xs sm:text-sm text-stone-500">
-            Handcrafted Heritage Fresh From Jaipur Artisans
+            Handcrafted Heritage Fresh From Master Artisans
           </p>
         </div>
 

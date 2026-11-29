@@ -294,7 +294,7 @@ export const MOCK_PRODUCTS = [
     reviewsCount: 400,
     image: "/ganesha.jpg",
     badge: "400 In Stock",
-    description: "Tirupati Balaji Venkateswara deity brass statue crafted in Jaipur by GOD GIFT ARTS.",
+    description: "Tirupati Balaji Venkateswara deity brass statue crafted by GOD GIFT ARTS.",
     inStock: true,
     material: "Pure Solid Brass",
     weight: "3.1 kg"
@@ -502,7 +502,7 @@ export const MOCK_PRODUCTS = [
     reviewsCount: 230,
     image: "/col2.jpg",
     badge: "Makrana Marble",
-    description: "Pure white Jaipur Makrana marble god idols hand-carved with pure 24k gold leaf work.",
+    description: "Pure white Makrana marble god idols hand-carved with pure 24k gold leaf work.",
     inStock: true,
     material: "Pure White Marble",
     weight: "5.5 kg"

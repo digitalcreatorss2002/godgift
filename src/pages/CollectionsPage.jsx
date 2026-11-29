@@ -84,13 +84,13 @@ const FALLBACK_COLLECTION_SECTIONS = [
   {
     sectionTitle: "Heritage Craft & Material Editions",
     sectionIcon: ShieldCheck,
-    sectionSubtitle: "Limited edition sacred artifacts grouped by Jaipur master craftsmanship metallurgy & stone",
+    sectionSubtitle: "Limited edition sacred artifacts grouped by master craftsmanship metallurgy & stone",
     items: [
       {
         id: "solid-brass-edition",
         slug: "solid-brass-edition",
         tag: "idols",
-        title: "Jaipur Lost-Wax Solid Brass Edition",
+        title: "Lost-Wax Solid Brass Edition",
         subtitle: "Heavy Solid Brass Sculptures with Antiqued Lacquer",
         badge: "Solid Brass",
         image: "/col1.webp"
@@ -195,11 +195,11 @@ export default function CollectionsPage({ onSelectCollection }) {
 
   return (
     <div className="min-h-screen bg-brand-bg pb-24">
-      
+
       {/* Museum Editorial Header Banner */}
       <div className="relative bg-[#FAF6F0] py-14 sm:py-20 border-b border-[#EADBCA] overflow-hidden">
         <LotusJaaliPatternBackground className="text-amber-900/10" />
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1 bg-amber-900/10 text-amber-900 text-[11px] font-bold uppercase tracking-[0.25em] border border-amber-900/20">
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
@@ -218,12 +218,12 @@ export default function CollectionsPage({ onSelectCollection }) {
 
       {/* Main Concept-Driven Sections */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
-        
+
         {collectionSections.map((section, sIdx) => {
           const IconComp = section.sectionIcon || Layers;
           return (
             <div key={sIdx} className="space-y-6">
-              
+
               {/* Section Header */}
               <div className="border-b border-[#EADBCA] pb-4 space-y-1">
                 <div className="flex items-center gap-2 text-stone-900">

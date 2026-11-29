@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Truck, 
-  Lock, 
-  CreditCard, 
-  CheckCircle, 
-  AlertCircle, 
-  ArrowLeft, 
+import {
+  ShieldCheck,
+  Truck,
+  Lock,
+  CreditCard,
+  CheckCircle,
+  AlertCircle,
+  ArrowLeft,
   ArrowRight,
   ShoppingBag,
   MapPin,
@@ -15,9 +15,9 @@ import {
 import { LotusJaaliPatternBackground } from '../components/common/BackgroundIllustrations';
 import { placeOrder, getImageSrc } from '../services/api';
 
-export default function CheckoutPage({ 
-  cartItems = [], 
-  onNavigate, 
+export default function CheckoutPage({
+  cartItems = [],
+  onNavigate,
   onClearCart,
   currentUser,
   appliedCoupon = null,
@@ -30,7 +30,7 @@ export default function CheckoutPage({
     phone: currentUser?.phone || '',
     shipping_address: '',
     city: '',
-    state: 'Rajasthan',
+    state: 'Delhi',
     pincode: '',
     payment_method: 'COD'
   });
@@ -41,7 +41,7 @@ export default function CheckoutPage({
 
   // Calculate totals
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
-  
+
   let discountAmount = 0;
   if (appliedCoupon) {
     if (subtotal >= (appliedCoupon.min_order_amount || 0)) {
@@ -119,7 +119,7 @@ export default function CheckoutPage({
           <div className="w-16 h-16 bg-amber-100 text-amber-900 rounded-full flex items-center justify-center mx-auto shadow-sm">
             <Lock className="w-8 h-8" />
           </div>
-          
+
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">Login Required to Place Order</h2>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
@@ -152,7 +152,7 @@ export default function CheckoutPage({
       <div className="min-h-screen bg-brand-bg py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-stone-200 shadow-xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
           <LotusJaaliPatternBackground className="text-amber-900/10" />
-          
+
           <div className="relative z-10 space-y-4">
             <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-md">
               <CheckCircle className="w-12 h-12" />
@@ -232,10 +232,10 @@ export default function CheckoutPage({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Form Steps */}
           <div className="lg:col-span-7 space-y-6">
-            
+
             {error && (
               <div className="p-4 bg-rose-50 text-rose-700 border border-rose-200 rounded-2xl text-xs font-bold flex items-center gap-2">
                 <AlertCircle className="w-5 h-5 shrink-0" />
@@ -314,7 +314,7 @@ export default function CheckoutPage({
                     required
                     value={formData.city}
                     onChange={handleChange}
-                    placeholder="Jaipur"
+                    placeholder="New Delhi"
                     className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-4 py-3 border border-stone-200 outline-none focus:border-amber-800"
                   />
                 </div>
@@ -326,7 +326,7 @@ export default function CheckoutPage({
                     required
                     value={formData.state}
                     onChange={handleChange}
-                    placeholder="Rajasthan"
+                    placeholder="Delhi"
                     className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-4 py-3 border border-stone-200 outline-none focus:border-amber-800"
                   />
                 </div>

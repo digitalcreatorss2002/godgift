@@ -6,7 +6,7 @@ export default function CraftProcessSection() {
     {
       step: "01",
       title: "Wax Mold Sculpting",
-      desc: "Jaipur master sculptors hand-carve intricate wax models with traditional iconography.",
+      desc: "Master sculptors hand-carve intricate wax models with traditional iconography.",
       icon: Sparkles
     },
     {
@@ -36,7 +36,7 @@ export default function CraftProcessSection() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            Jaipur Heritage Craftsmanship
+            Authentic Heritage Craftsmanship
           </span>
           <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white">
             The Lost-Wax Brass Casting Process

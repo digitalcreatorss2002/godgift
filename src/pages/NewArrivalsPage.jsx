@@ -64,7 +64,7 @@ export default function NewArrivalsPage({ onAddToCart, onQuickView, onToggleWish
 
           <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-900/10 border border-amber-900/20 text-amber-900 text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            <span>Fresh From Jaipur Artisans</span>
+            <span>Fresh From Master Artisans</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-stone-900 leading-tight">
@@ -125,7 +125,7 @@ export default function NewArrivalsPage({ onAddToCart, onQuickView, onToggleWish
           <div className="text-center py-16 bg-white rounded-3xl border border-stone-200 p-8 space-y-3">
             <Sparkles className="w-10 h-10 text-amber-800 mx-auto" />
             <h3 className="font-serif font-bold text-stone-900 text-lg">No New Arrivals in this Category</h3>
-            <p className="text-xs text-stone-500">Check back soon as our Jaipur master craftsmen add new sacred artifacts daily.</p>
+            <p className="text-xs text-stone-500">Check back soon as our master craftsmen add new sacred artifacts daily.</p>
           </div>
         )}
 

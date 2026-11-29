@@ -4,7 +4,6 @@ import CircularCategoryBar from '../components/home/CircularCategoryBar';
 import NewArrivalsSection from '../components/home/NewArrivalsSection';
 import OfferBannerSlider from '../components/home/OfferBannerSlider';
 import FeaturedProducts from '../components/home/FeaturedProducts';
-import HeritageBanner from '../components/home/HeritageBanner';
 import TrustBadges from '../components/home/TrustBadges';
 import CorporateGiftingSection from '../components/home/CorporateGiftingSection';
 import WhyChooseUsSection from '../components/home/WhyChooseUsSection';
@@ -71,10 +70,7 @@ export default function HomePage({
         {/* 6. Trust & Quality Badges */}
         <TrustBadges />
 
-        {/* 7. Heritage Craftsmanship & Master Guild Banner */}
-        <HeritageBanner />
-
-        {/* 8. Why Choose Us Section */}
+        {/* 7. Why Choose Us Section */}
         <WhyChooseUsSection />
 
         {/* 9. Esteemed Corporate Partners & Clients */}

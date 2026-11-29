@@ -6,7 +6,7 @@ export default function TrustBadges() {
     {
       icon: Award,
       title: "100% Authentic Legacy",
-      desc: "Handcrafted by Master Jaipur Artisans"
+      desc: "Handcrafted by Skilled Master Artisans"
     },
     {
       icon: Truck,

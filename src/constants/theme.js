@@ -7,9 +7,9 @@ export const STORE_CONFIG = {
   tagline: "Handcrafted Devotional Arts & Decor",
   logoUrl: "/logo.png",
   contact: {
-    phone: "+91 98765 43210",
-    email: "support@godgiftarts.com",
-    address: "Jaipur, Rajasthan, India"
+    phone: "+91 92116 72167",
+    email: "godgiftarts1@gmail.com",
+    address: "F-111, Bhagwan Nagar, Ashram, New Delhi - 110014, India"
   },
   announcement: "Complimentary Express Shipping on Orders Above ₹999",
   navLinks: [

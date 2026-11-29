@@ -19,9 +19,9 @@ const FALLBACK_COLLECTION_DATA = {
     slug: "paintings",
     title: "Spiritual Oil Paintings",
     subtitle: "Hand-Painted Canvas Art with Teak Wood Frames",
-    description: "Every canvas in our Spiritual Oil Paintings collection is individually painted by Jaipur master artists using rich oil pigments, textured brushwork, and Vastu-compliant iconographic proportions.",
+    description: "Every canvas in our Spiritual Oil Paintings collection is individually painted by skilled master artists using rich oil pigments, textured brushwork, and Vastu-compliant iconographic proportions.",
     bannerImage: "/ganesha-oil.jpg",
-    artisanOrigin: "Jaipur Master Canvas Studio",
+    artisanOrigin: "Master Canvas Studio",
     material: "Oil on Canvas & Teak Wood",
     badge: "100% Hand-Painted"
   },
@@ -29,10 +29,10 @@ const FALLBACK_COLLECTION_DATA = {
     id: "idols",
     slug: "idols",
     title: "Brass Idols & Murtis",
-    subtitle: "Jaipur Lost-Wax Cast Solid Brass Sculptures",
+    subtitle: "Lost-Wax Cast Solid Brass Sculptures",
     description: "Crafted per sacred Shilpa Shastras metallurgy, our solid brass murtis feature hand-chiseled facial expressions, antique gold lacquer polish, and lifetime durability for home mandirs.",
     bannerImage: "/col1.webp",
-    artisanOrigin: "Jaipur Royal Bronze Guild",
+    artisanOrigin: "Royal Bronze Guild",
     material: "100% Solid Virgin Brass",
     badge: "Lost-Wax Cast"
   },
@@ -43,7 +43,7 @@ const FALLBACK_COLLECTION_DATA = {
     subtitle: "Sacred Consecrated Vessels, Thalis & Aarti Diyas",
     description: "Purify your daily worship rituals with 100% pure heavy-gauge copper thalis, engraved kalash vessels, Panchapatra sets, and multi-wick peacock oil diyas.",
     bannerImage: "/col4.jpg",
-    artisanOrigin: "Moradabad & Jaipur Coppersmiths",
+    artisanOrigin: "Traditional Master Coppersmiths",
     material: "Pure Copper & Brass",
     badge: "Vedic Approved"
   },
@@ -98,7 +98,7 @@ const FALLBACK_COLLECTION_DATA = {
     subtitle: "Handcrafted Brass & Copper Diyas, Oil Lamps & Aarti Vessels",
     description: "Explore our sacred collection of handcrafted solid brass oil diyas, multi-wick peacock lamps, hanging diyas, and floating flower urli bowls.",
     bannerImage: "/col3.jpg",
-    artisanOrigin: "Moradabad & Jaipur Artisans",
+    artisanOrigin: "Traditional Master Artisans",
     material: "100% Solid Virgin Brass & Pure Copper",
     badge: "Sacred Aarti"
   },
@@ -109,7 +109,7 @@ const FALLBACK_COLLECTION_DATA = {
     subtitle: "Chaste White Makrana Marble Idols with 24K Gold Foil",
     description: "Flawlessly sculpted Makrana white marble deity idols embellished with hand-embossed 24K gold foil gold work.",
     bannerImage: "/col2.jpg",
-    artisanOrigin: "Jaipur Marble Sculpture Artisans",
+    artisanOrigin: "Master Marble Sculpture Artisans",
     material: "Makrana Marble & 24K Gold Foil",
     badge: "24K Gold Embossed"
   }
@@ -238,7 +238,7 @@ export default function CollectionDetailPage({
         subtitle: dbCol.subtitle || dbCol.section_subtitle || 'Curated Devotional Collection',
         description: dbCol.description || `Explore our exclusive ${dbCol.title} collection, handcrafted by traditional master artisans.`,
         bannerImage: dbCol.image ? getImageSrc(dbCol.image, dbCol.title) : '/col1.webp',
-        artisanOrigin: "Jaipur Master Artisan Guild",
+        artisanOrigin: "Master Artisan Guild",
         material: "Devotional Artisanal Quality",
         badge: dbCol.badge || 'Curated Series',
         pageType: 'collection'
@@ -407,7 +407,7 @@ export default function CollectionDetailPage({
             <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-stone-400 font-medium">
               <span className="flex items-center gap-1.5 text-stone-300 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
-                {info.artisanOrigin}
+                Authentic Handcrafted
               </span>
               <span className="flex items-center gap-1.5 text-stone-300 font-semibold">
                 <Award className="w-4 h-4 text-amber-400" />
@@ -470,7 +470,7 @@ export default function CollectionDetailPage({
               {activeSub ? `Artifacts in ${activeSub}` : `Artifacts in ${info.title}`}
             </h2>
             <p className="text-xs text-stone-500 mt-1">
-              Handcrafted Jaipur artifacts ready for dispatch
+              Handcrafted artisanal artifacts ready for dispatch
             </p>
           </div>
           <span className="text-xs font-bold text-stone-500 bg-stone-100 px-3 py-1.5 rounded-full border border-stone-200">

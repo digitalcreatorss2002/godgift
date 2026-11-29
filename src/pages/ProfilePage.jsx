@@ -371,7 +371,7 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                         name="city"
                         value={formData.city}
                         onChange={handleProfileChange}
-                        placeholder="Jaipur"
+                        placeholder="New Delhi"
                         className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-4 py-3 border border-stone-200 outline-none focus:border-amber-800"
                       />
                     </div>
@@ -382,7 +382,7 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                         name="pincode"
                         value={formData.pincode}
                         onChange={handleProfileChange}
-                        placeholder="302001"
+                        placeholder="110014"
                         className="w-full bg-stone-50 text-stone-900 text-xs font-bold rounded-xl px-4 py-3 border border-stone-200 outline-none focus:border-amber-800"
                       />
                     </div>

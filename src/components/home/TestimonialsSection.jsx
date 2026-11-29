@@ -25,7 +25,7 @@ export default function TestimonialsSection() {
       name: "Anand Singhania",
       location: "Delhi NCR",
       rating: 5,
-      comment: "Authentic Jaipur craftsmanship. The peacock diya set looks divine in our pooja mandir. Highly recommended for devotional items.",
+      comment: "Authentic Indian craftsmanship. The peacock diya set looks divine in our pooja mandir. Highly recommended for devotional items.",
       verified: true
     }
   ];

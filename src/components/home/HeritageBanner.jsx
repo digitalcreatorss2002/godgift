@@ -6,7 +6,7 @@ export default function HeritageBanner() {
     {
       step: "01",
       title: "Wax Mold Sculpting",
-      desc: "Jaipur master sculptors hand-carve wax models with intricate traditional iconography.",
+      desc: "Master sculptors hand-carve wax models with intricate traditional iconography.",
       icon: Sparkles
     },
     {
@@ -61,7 +61,7 @@ export default function HeritageBanner() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                <span>Jaipur Master Artisans</span>
+                <span>Skilled Master Artisans</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400" />

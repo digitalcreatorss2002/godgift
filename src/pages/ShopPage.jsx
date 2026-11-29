@@ -113,7 +113,7 @@ export default function ShopPage({ onAddToCart, onQuickView, onToggleWishlist, w
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-900/10 text-amber-900 text-[11px] font-bold uppercase tracking-widest border border-amber-900/20">
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            <span>Jaipur Artisan Catalog</span>
+            <span>Artisan Catalog</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight">

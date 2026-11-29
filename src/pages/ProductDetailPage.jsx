@@ -317,7 +317,7 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
             <div className="space-y-2 pt-2 text-xs font-semibold text-stone-700 border-t border-stone-200/80">
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Handcrafted by Jaipur Master Artisans with Vastu Iconography</span>
+                <span>100% Handcrafted with Authentic Devotional Quality</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
@@ -325,7 +325,7 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Dispatched within 24 Hours from Jaipur Workshop</span>
+                <span>Dispatched within 24 Hours from Workshop</span>
               </div>
             </div>
 
@@ -334,7 +334,6 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
               <div className="flex items-center gap-2 border-b border-stone-200 overflow-x-auto scrollbar-none">
                 {[
                   { id: 'specs', label: 'Specifications' },
-                  { id: 'artisan', label: 'Artisan Process' },
                   { id: 'vastu', label: 'Vastu Direction' }
                 ].map((tab) => (
                   <button
@@ -355,13 +354,10 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
                 {activeTab === 'specs' && (
                   <div className="grid grid-cols-2 gap-3">
                     <div><span className="font-bold text-stone-900 block">Material:</span> {product.material || 'Pure Devotional Metallurgy'}</div>
-                    <div><span className="font-bold text-stone-900 block">Craftsmanship:</span> Lost-Wax Jaipur Casting</div>
+                    <div><span className="font-bold text-stone-900 block">Craftsmanship:</span> 100% Handcrafted Human Artistry</div>
                     <div><span className="font-bold text-stone-900 block">Finish:</span> Antique Gold Lacquer</div>
-                    <div><span className="font-bold text-stone-900 block">Origin:</span> Jaipur, Rajasthan</div>
+                    <div><span className="font-bold text-stone-900 block">Origin:</span> New Delhi, India</div>
                   </div>
-                )}
-                {activeTab === 'artisan' && (
-                  <p>Handcrafted by traditional 5th-generation Jaipur artisan guilds using sacred lost-wax (Cire Perdue) casting and hand-carving techniques. Each piece requires 18+ hours of meticulous artisan finishing.</p>
                 )}
                 {activeTab === 'vastu' && (
                   <p>Recommended Vastu placement: East or North-East direction of your home temple, living room, or entrance for maximum spiritual harmony and prosperity.</p>
