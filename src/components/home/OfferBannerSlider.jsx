@@ -63,7 +63,7 @@ export default function OfferBannerSlider() {
 
   return (
     <section id="offers" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-800 bg-stone-950">
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#EADBCA] bg-white">
 
         {/* Uniform Height Slide Container */}
         <div className="relative h-[360px] sm:h-[380px] w-full overflow-hidden flex items-center">
@@ -75,17 +75,13 @@ export default function OfferBannerSlider() {
                 className={`absolute inset-0 transition-opacity duration-700 ease-in-out flex items-center ${isActive ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                   }`}
               >
-                {/* 100% Full Cover Offer Banner Background Image */}
+                {/* 100% Full Cover Offer Banner Background Image (No Dark Black Overlay) */}
                 <div className="absolute inset-0 overflow-hidden">
                   <img
                     src={slide.image}
                     alt={slide.title}
-                    className="w-full h-full object-cover scale-100 filter brightness-95"
+                    className="w-full h-full object-cover scale-100"
                   />
-
-                  {/* High Contrast Gradient Scrim Overlay for 100% Crisp Text */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/75 to-stone-950/30" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-transparent to-stone-950/30" />
                 </div>
 
                 {/* Offer Content Box */}

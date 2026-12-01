@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import HeroBanner from '../components/home/HeroBanner';
 import CircularCategoryBar from '../components/home/CircularCategoryBar';
+import HomeProductSlider from '../components/home/HomeProductSlider';
 import NewArrivalsSection from '../components/home/NewArrivalsSection';
 import OfferBannerSlider from '../components/home/OfferBannerSlider';
 import FeaturedProducts from '../components/home/FeaturedProducts';
@@ -45,10 +46,13 @@ export default function HomePage({
         {/* 1. Ambient Hero Banner */}
         <HeroBanner />
 
-        {/* 2. Prominent 8 Circular Category Avatar Bar */}
+        {/* 2. Prominent Circular Category Avatar Bar */}
         <CircularCategoryBar onSelectCategory={handleSelectCategory} />
 
-        {/* 3. New Arched Top Card "Our Best Sellers" Section matching satvikstore.in reference */}
+        {/* 3. Editorial Featured Product Slider */}
+        <HomeProductSlider onSelectProduct={onQuickView} />
+
+        {/* 4. New Arrivals Section */}
         <NewArrivalsSection
           onSelectProduct={onQuickView}
           onAddToCart={onAddToCart}

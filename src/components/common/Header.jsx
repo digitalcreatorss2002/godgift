@@ -30,6 +30,7 @@ export default function Header({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState(null);
   const [hoveredCategory, setHoveredCategory] = useState(null);
+  const [hoveredSubcategory, setHoveredSubcategory] = useState(null);
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
   const [expandedMobileCat, setExpandedMobileCat] = useState(null);
 
@@ -42,6 +43,7 @@ export default function Header({
           name: cat.name,
           subtext: cat.subtitle || 'Handcrafted Devotional Artifacts',
           subcategories: Array.isArray(cat.subcategories) ? cat.subcategories : [],
+          subSubcategories: (cat.sub_subcategories && typeof cat.sub_subcategories === 'object') ? cat.sub_subcategories : {},
           slug: cat.slug,
           target: `collection-${cat.slug}`
         }));
@@ -65,6 +67,7 @@ export default function Header({
     setIsMobileMenuOpen(false);
     setHoveredNav(null);
     setHoveredCategory(null);
+    setHoveredSubcategory(null);
   };
 
   const navLinks = [
@@ -114,6 +117,7 @@ export default function Header({
                       if (hasDropdown) {
                         setHoveredNav(null);
                         setHoveredCategory(null);
+                        setHoveredSubcategory(null);
                       }
                     }}
                   >
@@ -137,23 +141,24 @@ export default function Header({
                       }`} />
                     </a>
 
-                    {/* Redesigned Ultra-Clean Category & Sub-Category Flyout Dropdown */}
+                    {/* Redesigned Ultra-Clean Category, Sub-Category & Sub-Sub-Category 3-Tier Flyout Dropdown */}
                     {hasDropdown && isHovered && (
                       <div 
                         className="absolute top-full left-0 pt-2 w-64 bg-transparent z-50 animate-fadeIn font-sans normal-case text-left"
-                        onMouseLeave={() => setHoveredCategory(null)}
+                        onMouseLeave={() => { setHoveredCategory(null); setHoveredSubcategory(null); }}
                       >
                         <div className="bg-white/98 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.15)] py-2">
                           <div className="py-0.5">
                             {collectionsList.map((cat, cIdx) => {
                               const isCatHovered = hoveredCategory === cat.slug || hoveredCategory === cIdx;
                               const subList = Array.isArray(cat.subcategories) ? cat.subcategories : [];
+                              const subSubMap = cat.subSubcategories || {};
 
                               return (
                                 <div
                                   key={cIdx}
                                   className="relative group/item"
-                                  onMouseEnter={() => setHoveredCategory(cat.slug || cIdx)}
+                                  onMouseEnter={() => { setHoveredCategory(cat.slug || cIdx); setHoveredSubcategory(null); }}
                                 >
                                   <button
                                     onClick={() => handleLinkClick(cat.target || `collection-${cat.slug}`)}
@@ -171,20 +176,59 @@ export default function Header({
                                     )}
                                   </button>
 
-                                  {/* Ultra-Clean Side Flyout Sub-Category Panel */}
+                                  {/* Level 2: Side Flyout Sub-Category Panel */}
                                   {isCatHovered && subList.length > 0 && (
                                     <div className="absolute left-full top-0 pl-2 w-60 bg-transparent z-50 animate-fadeIn text-left">
                                       <div className="bg-white/98 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.15)] p-2.5 space-y-1">
-                                        {subList.map((subItem, sIdx) => (
-                                          <button
-                                            key={sIdx}
-                                            onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(subItem)}`)}
-                                            className="w-full text-left px-3 py-2 text-xs font-medium text-stone-700 hover:text-amber-950 hover:bg-stone-100/80 rounded-xl transition-all flex items-center justify-between cursor-pointer group/sub"
-                                          >
-                                            <span className="line-clamp-1">{subItem}</span>
-                                            <ArrowRight className="w-3 h-3 text-stone-400 opacity-0 group-hover/sub:opacity-100 group-hover/sub:translate-x-0.5 transition-all shrink-0 ml-1" />
-                                          </button>
-                                        ))}
+                                        {subList.map((subItem, sIdx) => {
+                                          const subSubs = Array.isArray(subSubMap[subItem]) ? subSubMap[subItem] : [];
+                                          const isSubHovered = hoveredSubcategory === subItem;
+
+                                          return (
+                                            <div
+                                              key={sIdx}
+                                              className="relative"
+                                              onMouseEnter={() => setHoveredSubcategory(subItem)}
+                                            >
+                                              <button
+                                                onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(subItem)}`)}
+                                                className={`w-full text-left px-3 py-2 text-xs font-medium rounded-xl transition-all flex items-center justify-between cursor-pointer group/sub ${
+                                                  isSubHovered
+                                                    ? 'bg-amber-900/10 text-amber-950 font-bold'
+                                                    : 'text-stone-700 hover:text-amber-950 hover:bg-stone-100/80'
+                                                }`}
+                                              >
+                                                <span className="line-clamp-1">{subItem}</span>
+                                                {subSubs.length > 0 ? (
+                                                  <ChevronRight className="w-3.5 h-3.5 text-amber-800 shrink-0 ml-1" />
+                                                ) : (
+                                                  <ArrowRight className="w-3 h-3 text-stone-400 opacity-0 group-hover/sub:opacity-100 group-hover/sub:translate-x-0.5 transition-all shrink-0 ml-1" />
+                                                )}
+                                              </button>
+
+                                              {/* Level 3: Side Flyout Sub-Sub-Category Panel */}
+                                              {isSubHovered && subSubs.length > 0 && (
+                                                <div className="absolute left-full top-0 pl-2 w-56 bg-transparent z-50 animate-fadeIn text-left">
+                                                  <div className="bg-white/98 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.15)] p-2.5 space-y-1">
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 px-3 py-1 block">
+                                                      {subItem}
+                                                    </span>
+                                                    {subSubs.map((subSubItem, ssIdx) => (
+                                                      <button
+                                                        key={ssIdx}
+                                                        onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(subItem)}&subsub=${encodeURIComponent(subSubItem)}`)}
+                                                        className="w-full text-left px-3 py-2 text-xs font-medium text-stone-700 hover:text-amber-950 hover:bg-stone-100/80 rounded-xl transition-all flex items-center justify-between cursor-pointer group/ss"
+                                                      >
+                                                        <span className="line-clamp-1">{subSubItem}</span>
+                                                        <ArrowRight className="w-3 h-3 text-stone-400 opacity-0 group-hover/ss:opacity-100 transition-all shrink-0 ml-1" />
+                                                      </button>
+                                                    ))}
+                                                  </div>
+                                                </div>
+                                              )}
+                                            </div>
+                                          );
+                                        })}
                                       </div>
                                     </div>
                                   )}
@@ -384,16 +428,33 @@ export default function Header({
                       </div>
 
                       {subs.length > 0 && isExpanded && (
-                        <div className="pl-3 py-1 text-[11px] text-stone-600 space-y-1 border-l-2 border-amber-800/30 ml-1">
-                          {subs.map((sub, sIdx) => (
-                            <button
-                              key={sIdx}
-                              onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(sub)}`)}
-                              className="w-full text-left py-1 hover:text-amber-900 cursor-pointer block truncate"
-                            >
-                              Ã¢â‚¬Â¢ {sub}
-                            </button>
-                          ))}
+                        <div className="pl-3 py-1 text-[11px] text-stone-600 space-y-1.5 border-l-2 border-amber-800/30 ml-1">
+                          {subs.map((sub, sIdx) => {
+                            const subSubs = Array.isArray(cat.subSubcategories?.[sub]) ? cat.subSubcategories[sub] : [];
+                            return (
+                              <div key={sIdx} className="space-y-1">
+                                <button
+                                  onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(sub)}`)}
+                                  className="w-full text-left py-1 hover:text-amber-900 font-semibold cursor-pointer block truncate"
+                                >
+                                  • {sub}
+                                </button>
+                                {subSubs.length > 0 && (
+                                  <div className="pl-3 space-y-0.5 border-l border-stone-200">
+                                    {subSubs.map((subSub, ssIdx) => (
+                                      <button
+                                        key={ssIdx}
+                                        onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(sub)}&subsub=${encodeURIComponent(subSub)}`)}
+                                        className="w-full text-left py-0.5 text-[10px] text-stone-500 hover:text-amber-900 cursor-pointer block truncate"
+                                      >
+                                        ↳ {subSub}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

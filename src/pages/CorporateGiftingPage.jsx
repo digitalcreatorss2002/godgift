@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Gift, 
   Building2, 
@@ -9,60 +9,36 @@ import {
   Truck, 
   Award, 
   FileText, 
-  Phone,
-  Mail,
-  User,
-  Package,
-  DollarSign
+  Package
 } from 'lucide-react';
 import { LotusJaaliPatternBackground, DecorativeWavyDivider, DiyaIllustration } from '../components/common/BackgroundIllustrations';
 import PageLoader from '../components/common/PageLoader';
+import { fetchCorporateCombos, getImageSrc } from '../services/api';
 
 export default function CorporateGiftingPage({ onNavigate, onAddToCart, onSelectProduct }) {
   const [loading, setLoading] = useState(true);
+  const [corporateHampers, setCorporateHampers] = useState([]);
 
-  React.useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 300);
-    return () => clearTimeout(timer);
+  useEffect(() => {
+    fetchCorporateCombos()
+      .then((res) => {
+        if (Array.isArray(res)) {
+          setCorporateHampers(res);
+        }
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
-  const corporateHampers = [
-    {
-      id: 51,
-      name: "Royal Festive Devotional Gift Hamper Box",
-      price: 2499,
-      image: "/col5.jpeg",
-      badge: "Bestseller Hamper",
-      description: "Luxury velvet gift box with solid brass diya, pure mysore sandalwood agarbatti, dry fruit containers, and custom greeting card."
-    },
-    {
-      id: 52,
-      name: "Mahotsav Corporate Devotional Hampers Set",
-      price: 1899,
-      image: "/offer3.png",
-      badge: "Custom Logo Printing",
-      description: "Personalized corporate gifting hamper with custom company logo greeting card, handcrafted peacock diya, and dry fruit box."
-    },
-    {
-      id: 53,
-      name: "Deepawali Celebration Luxury Brass & Incense Hamper",
-      price: 3499,
-      image: "/col5.jpeg",
-      badge: "Grand Executive Set",
-      description: "Grand festive box containing a 7-inch brass Ganesha idol, twin peacock diyas, organic dhoop cones, and brass bell."
-    },
-    {
-      id: 54,
-      name: "Pure Copper Kalash & Aarti Devotional Gift Box",
-      price: 1499,
-      image: "/offer2.png",
-      badge: "Wellness Special",
-      description: "Engraved copper kalash vessel, brass diya, and pure sandalwood mala packed in a rigid golden gift box."
+  const handleEnquireCombo = (hamper) => {
+    const enquiryEl = document.getElementById('b2b-enquiry');
+    if (enquiryEl) {
+      enquiryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  ];
+  };
 
   if (loading) {
-    return <PageLoader text="Loading bespoke corporate orders showcase..." />;
+    return <PageLoader text="Loading bespoke corporate combos showcase..." />;
   }
 
   return (
@@ -158,59 +134,105 @@ export default function CorporateGiftingPage({ onNavigate, onAddToCart, onSelect
           </div>
         </div>
 
-        {/* Corporate Hampers Showcase */}
+        {/* Corporate Hampers & Combos Showcase (Live from Backend Admin) */}
         <div className="space-y-8">
           <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">Popular Corporate Wholesale Hampers</h2>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">Corporate Gifting Combos & Wholesale Hampers</h2>
             <p className="text-xs sm:text-sm text-stone-500 max-w-xl mx-auto">
-              Curated luxury hampers loved by enterprise clients for Diwali, New Year, and annual employee milestone celebrations.
+              Curated gift combos and luxury hampers crafted for Diwali, New Year, client appreciation, and employee milestone celebrations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {corporateHampers.map((hamper) => (
-              <div 
-                key={hamper.id}
-                className="bg-white rounded-3xl border border-stone-200 shadow-2xs overflow-hidden flex flex-col justify-between group hover:shadow-lg transition-all cursor-pointer"
-                onClick={() => onSelectProduct && onSelectProduct(hamper)}
-              >
-                <div className="relative aspect-4/3 bg-stone-100 overflow-hidden">
-                  <img 
-                    src={hamper.image} 
-                    alt={hamper.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                  <span className="absolute top-3 left-3 bg-stone-950 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
-                    {hamper.badge}
-                  </span>
-                </div>
-
-                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5">
-                    <h3 className="font-serif font-bold text-stone-900 text-sm leading-snug line-clamp-2">{hamper.name}</h3>
-                    <p className="text-xs text-stone-500 line-clamp-2">{hamper.description}</p>
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-between border-t border-stone-100">
+          {corporateHampers.length === 0 ? (
+            <div className="bg-white rounded-3xl border border-stone-200 p-12 text-center space-y-3">
+              <Package className="w-10 h-10 text-amber-800 mx-auto" />
+              <h3 className="font-serif font-bold text-stone-900 text-lg">Custom Corporate Combos Available</h3>
+              <p className="text-xs text-stone-500 max-w-md mx-auto">
+                Tell us your requirements in the corporate bulk enquiry form below and our team will curate custom combos matching your budget.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {corporateHampers.map((hamper) => {
+                const comboItems = Array.isArray(hamper.combo_items_list) ? hamper.combo_items_list : [];
+                return (
+                  <div 
+                    key={hamper.id}
+                    className="bg-white rounded-3xl border border-stone-200 shadow-2xs overflow-hidden flex flex-col justify-between group hover:shadow-lg transition-all"
+                  >
                     <div>
-                      <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Bulk Pricing From</span>
-                      <span className="font-mono font-bold text-amber-900 text-sm">₹{hamper.price.toLocaleString()}</span>
+                      <div className="relative aspect-4/3 bg-stone-100 overflow-hidden">
+                        <img 
+                          src={getImageSrc(hamper.image, hamper.name)} 
+                          alt={hamper.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        />
+                        {hamper.badge && (
+                          <span className="absolute top-3 left-3 bg-stone-950 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                            {hamper.badge}
+                          </span>
+                        )}
+                        {hamper.min_order_qty && (
+                          <span className="absolute bottom-3 right-3 bg-white/95 text-stone-900 text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs border border-stone-200">
+                            MOQ: {hamper.min_order_qty}+ Pkts
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="p-5 space-y-3">
+                        <div className="space-y-1.5">
+                          <h3 className="font-serif font-bold text-stone-900 text-sm leading-snug line-clamp-2">{hamper.name}</h3>
+                          {hamper.description && (
+                            <p className="text-xs text-stone-500 line-clamp-2">{hamper.description}</p>
+                          )}
+                        </div>
+
+                        {comboItems.length > 0 && (
+                          <div className="bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3 space-y-1">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900 block">Combo Includes:</span>
+                            <ul className="space-y-0.5 text-[11px] text-stone-700">
+                              {comboItems.slice(0, 4).map((ci, idx) => (
+                                <li key={idx} className="flex items-start gap-1.5 line-clamp-1">
+                                  <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                                  <span className="truncate">{ci}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onAddToCart && onAddToCart(hamper);
-                      }}
-                      className="px-4 py-2 bg-stone-900 hover:bg-amber-900 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                    >
-                      Enquire
-                    </button>
+                    <div className="p-5 pt-3 flex items-center justify-between border-t border-stone-100 gap-2">
+                      <div>
+                        <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Bulk Price</span>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="font-mono font-bold text-amber-900 text-sm">
+                            ₹{Number(hamper.price || 0).toLocaleString('en-IN')}
+                          </span>
+                          {hamper.original_price && Number(hamper.original_price) > Number(hamper.price) && (
+                            <span className="font-mono text-[10px] text-stone-400 line-through">
+                              ₹{Number(hamper.original_price).toLocaleString('en-IN')}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <button 
+                          type="button"
+                          onClick={() => handleEnquireCombo(hamper)}
+                          className="px-3.5 py-2 bg-stone-900 hover:bg-amber-900 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                        >
+                          Enquire
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
       </div>

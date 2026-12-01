@@ -26,9 +26,12 @@ import FloatingSupportWidget from './components/common/FloatingSupportWidget';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [profileSection, setProfileSection] = useState('orders');
+  const [profileNavTick, setProfileNavTick] = useState(0);
   const [selectedCollectionId, setSelectedCollectionId] = useState('paintings');
   const [selectedProductId, setSelectedProductId] = useState(1);
   const [selectedSubcategory, setSelectedSubcategory] = useState(null);
+  const [selectedSubSubcategory, setSelectedSubSubcategory] = useState(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -97,7 +100,14 @@ export default function App() {
 
       if (activeRoute === '/cart' || hash === '#cart') setCurrentPage('cart');
       else if (activeRoute === '/checkout' || hash === '#checkout') setCurrentPage('checkout');
-      else if (activeRoute === '/profile' || activeRoute === '/orders' || hash === '#profile' || hash === '#orders') setCurrentPage('profile');
+      else if (activeRoute === '/orders' || hash === '#orders') {
+        setProfileSection('orders');
+        setCurrentPage('orders');
+      }
+      else if (activeRoute === '/profile' || hash === '#profile') {
+        setProfileSection('profile');
+        setCurrentPage('profile');
+      }
       else if (activeRoute === '/wishlist' || hash === '#wishlist') setCurrentPage('wishlist');
       else if (activeRoute === '/new-arrivals' || activeRoute === '/bestsellers' || hash === '#new-arrivals' || hash === '#bestsellers') setCurrentPage('new-arrivals');
       else if (activeRoute === '/categories' || hash === '#categories') setCurrentPage('categories');
@@ -111,19 +121,21 @@ export default function App() {
       else if (activeRoute.startsWith('/collection') || hash.startsWith('#collection') || activeRoute.startsWith('/category') || hash.startsWith('#category')) {
         let routeContent = activeRoute.startsWith('/collection') ? activeRoute.replace('/collection', '') : (activeRoute.startsWith('/category') ? activeRoute.replace('/category', '') : (hash.startsWith('#collection') ? hash.replace('#collection', '') : hash.replace('#category', '')));
         routeContent = routeContent.replace(/^[-/]/, '');
-        let colId = routeContent;
+        let colId = routeContent.split('?')[0];
         let subCat = null;
+        let subSubCat = null;
 
-        if (routeContent.includes('?sub=')) {
-          const parts = routeContent.split('?sub=');
-          colId = decodeURIComponent(parts[0]).trim();
-          subCat = decodeURIComponent(parts[1]).trim();
-        } else {
-          colId = decodeURIComponent(routeContent).trim();
+        const searchStr = window.location.search || (routeContent.includes('?') ? '?' + routeContent.split('?')[1] : '');
+        if (searchStr) {
+          const sp = new URLSearchParams(searchStr);
+          subCat = sp.get('sub') ? sp.get('sub').trim() : null;
+          subSubCat = sp.get('subsub') ? sp.get('subsub').trim() : null;
         }
+        colId = decodeURIComponent(colId).trim();
 
         setSelectedCollectionId(colId || 'paintings');
         setSelectedSubcategory(subCat);
+        setSelectedSubSubcategory(subSubCat);
         setCurrentPage('collection-detail');
       } else if (activeRoute.startsWith('/product') || hash.startsWith('#product')) {
         let rawId = activeRoute.startsWith('/product') ? activeRoute.replace('/product', '') : hash.replace('#product', '');
@@ -156,24 +168,41 @@ export default function App() {
 
     if (target.startsWith('collection-') || target.startsWith('category-')) {
       const targetContent = target.replace(/^(collection-|category-)/, '').trim();
-      let colId = targetContent;
+      let colId = targetContent.split('?')[0].trim();
       let subCat = null;
+      let subSubCat = null;
 
-      if (targetContent.includes('?sub=')) {
-        const parts = targetContent.split('?sub=');
-        colId = parts[0].trim();
-        subCat = decodeURIComponent(parts[1]).trim();
+      if (targetContent.includes('?')) {
+        const sp = new URLSearchParams(targetContent.split('?')[1]);
+        subCat = sp.get('sub') ? sp.get('sub').trim() : null;
+        subSubCat = sp.get('subsub') ? sp.get('subsub').trim() : null;
       }
 
       setSelectedCollectionId(colId);
       setSelectedSubcategory(subCat);
+      setSelectedSubSubcategory(subSubCat);
       setCurrentPage('collection-detail');
-      targetPath = subCat ? `/collection/${colId}?sub=${encodeURIComponent(subCat)}` : `/collection/${colId}`;
+
+      const queryParams = new URLSearchParams();
+      if (subCat) queryParams.set('sub', subCat);
+      if (subSubCat) queryParams.set('subsub', subSubCat);
+      const qStr = queryParams.toString();
+      targetPath = qStr ? `/collection/${colId}?${qStr}` : `/collection/${colId}`;
     } else if (target.startsWith('product-')) {
       const prodId = Number(target.replace('product-', ''));
       setSelectedProductId(prodId);
       setCurrentPage('product-detail');
       targetPath = `/product/${prodId}`;
+    } else if (target === 'orders') {
+      setProfileSection('orders');
+      setProfileNavTick(t => t + 1);
+      setCurrentPage('orders');
+      targetPath = '/orders';
+    } else if (target === 'profile') {
+      setProfileSection('profile');
+      setProfileNavTick(t => t + 1);
+      setCurrentPage('profile');
+      targetPath = '/profile';
     } else if (target === 'corporate-gifting' || target === 'b2b-enquiry') {
       setCurrentPage('b2b-enquiry');
       targetPath = '/b2b-enquiry';
@@ -260,7 +289,8 @@ export default function App() {
           />
         );
       case 'profile':
-        return <ProfilePage currentUser={currentUser} onLogout={() => { localStorage.removeItem('gga_user'); setCurrentUser(null); }} onNavigate={handleNavigate} onUpdateUser={(u) => setCurrentUser(u)} />;
+      case 'orders':
+        return <ProfilePage currentUser={currentUser} initialTab={profileSection} navTick={profileNavTick} onLogout={() => { localStorage.removeItem('gga_user'); setCurrentUser(null); }} onNavigate={handleNavigate} onUpdateUser={(u) => setCurrentUser(u)} />;
       case 'wishlist':
         return <WishlistPage wishlistItems={wishlistItems} onAddToCart={handleAddToCart} onSelectProduct={handleSelectProduct} onNavigate={handleNavigate} onToggleWishlist={handleToggleWishlist} currentUser={currentUser} onOpenAuthModal={() => setIsAuthOpen(true)} />;
       case 'product-detail':
@@ -282,7 +312,7 @@ export default function App() {
       case 'categories':
         return <CategoriesPage onSelectCategory={(catId) => handleSelectCollection(catId)} />;
       case 'collection-detail':
-        return <CollectionDetailPage collectionId={selectedCollectionId} selectedSubcategory={selectedSubcategory} onBackToCollections={(targetRoute) => handleNavigate(targetRoute || 'collections')} onAddToCart={handleAddToCart} onSelectProduct={handleSelectProduct} onToggleWishlist={handleToggleWishlist} wishlistItems={wishlistItems} />;
+        return <CollectionDetailPage collectionId={selectedCollectionId} selectedSubcategory={selectedSubcategory} selectedSubSubcategory={selectedSubSubcategory} onBackToCollections={(targetRoute) => handleNavigate(targetRoute || 'collections')} onAddToCart={handleAddToCart} onSelectProduct={handleSelectProduct} onToggleWishlist={handleToggleWishlist} wishlistItems={wishlistItems} />;
       case 'collections':
         return <CollectionsPage onSelectCollection={handleSelectCollection} onAddToCart={handleAddToCart} />;
       case 'shop':

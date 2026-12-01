@@ -240,3 +240,30 @@ export async function fetchCollectionBySlug(slug) {
     return null;
   }
 }
+
+export async function cancelUserOrder(payload) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/cancel_order.php`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error('Error cancelling order:', error);
+    return { status: 'error', message: error.message || 'Unable to cancel order right now.' };
+  }
+}
+
+export async function fetchCorporateCombos() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/corporate_combos.php?t=${Date.now()}`);
+    if (!res.ok) throw new Error('Failed to fetch corporate combos');
+    const data = await res.json();
+    return data.data || [];
+  } catch (error) {
+    console.warn('Backend API error fetching corporate combos:', error);
+    return [];
+  }
+}

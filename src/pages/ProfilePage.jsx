@@ -11,15 +11,58 @@ import {
   ShoppingBag, 
   Truck, 
   ShieldCheck,
-  Edit2
+  Edit2,
+  FileText,
+  Download,
+  XCircle,
+  X
 } from 'lucide-react';
 import { LotusJaaliPatternBackground } from '../components/common/BackgroundIllustrations';
-import { fetchUserOrders, updateUserProfile } from '../services/api';
+import { fetchUserOrders, updateUserProfile, cancelUserOrder } from '../services/api';
+import { downloadOrderInvoicePDF } from '../utils/invoicePdf';
 
-export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdateUser }) {
-  const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'profile' | 'address'
+const ORDER_STEPS = [
+  { key: 'pending', label: 'Pending' },
+  { key: 'processing', label: 'Processing' },
+  { key: 'shipped', label: 'Shipped' },
+  { key: 'in_transit', label: 'In Transit' },
+  { key: 'delivered', label: 'Delivered' }
+];
+
+function getOrderStatusBadge(status) {
+  const s = (status || 'pending').toLowerCase();
+  switch (s) {
+    case 'delivered':
+      return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+    case 'shipped':
+      return 'bg-sky-100 text-sky-800 border-sky-200';
+    case 'in_transit':
+      return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+    case 'cancelled':
+      return 'bg-rose-100 text-rose-800 border-rose-200';
+    case 'processing':
+      return 'bg-amber-100 text-amber-900 border-amber-200';
+    default:
+      return 'bg-amber-50 text-amber-900 border-amber-200';
+  }
+}
+
+export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdateUser, initialTab = 'orders', navTick = 0 }) {
+  const [activeTab, setActiveTab] = useState(initialTab || 'orders'); // 'orders' | 'profile' | 'address'
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
+
+  // Cancel Order Modal State
+  const [cancelModalOrder, setCancelModalOrder] = useState(null);
+  const [cancelReason, setCancelReason] = useState('Ordered by mistake');
+  const [cancellingOrderId, setCancellingOrderId] = useState(null);
+  const [orderActionMessage, setOrderActionMessage] = useState(null);
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab, navTick]);
 
   // Profile Form State
   const [formData, setFormData] = useState({
@@ -85,6 +128,37 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
       }
     } else {
       setProfileError(res.message || 'Failed to update profile.');
+    }
+  };
+
+  const handleConfirmCancelOrder = async () => {
+    if (!cancelModalOrder || !currentUser) return;
+    const targetOrder = cancelModalOrder;
+    setCancellingOrderId(targetOrder.id);
+    setOrderActionMessage(null);
+
+    const res = await cancelUserOrder({
+      order_id: targetOrder.id,
+      order_number: targetOrder.order_number,
+      email: currentUser.email,
+      phone: currentUser.phone,
+      reason: cancelReason || 'Cancelled by customer'
+    });
+
+    setCancellingOrderId(null);
+    setCancelModalOrder(null);
+
+    if (res && res.status === 'success') {
+      setOrders((prev) =>
+        prev.map((o) =>
+          o.id === targetOrder.id
+            ? { ...o, order_status: 'cancelled', cancel_reason: cancelReason || 'Cancelled by customer' }
+            : o
+        )
+      );
+      setOrderActionMessage({ type: 'success', text: res.message || `Order ${targetOrder.order_number} cancelled.` });
+    } else {
+      setOrderActionMessage({ type: 'error', text: res?.message || 'Unable to cancel this order.' });
     }
   };
 
@@ -217,6 +291,22 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                     </span>
                   </div>
 
+                  {orderActionMessage && (
+                    <div className={`p-3.5 rounded-xl text-xs font-bold flex items-center justify-between gap-2 border ${
+                      orderActionMessage.type === 'success'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200'
+                    }`}>
+                      <div className="flex items-center gap-2">
+                        {orderActionMessage.type === 'success' ? <Check className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
+                        <span>{orderActionMessage.text}</span>
+                      </div>
+                      <button onClick={() => setOrderActionMessage(null)} className="text-stone-400 hover:text-stone-700 cursor-pointer">
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+
                   {loadingOrders ? (
                     <div className="text-center py-12 text-stone-500 text-xs font-bold">
                       Loading your order history from server...
@@ -237,8 +327,13 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                     </div>
                   ) : (
                     <div className="space-y-6">
-                      {orders.map((ord) => (
-                        <div key={ord.id} className="bg-stone-50/80 p-6 rounded-2xl border border-stone-200/90 space-y-4">
+                      {orders.map((ord) => {
+                        const statusKey = (ord.order_status || 'pending').toLowerCase();
+                        const canCancel = statusKey === 'pending' || statusKey === 'processing';
+                        const stepIdx = ORDER_STEPS.findIndex((s) => s.key === statusKey);
+
+                        return (
+                        <div key={ord.id} className="bg-stone-50/80 p-5 sm:p-6 rounded-2xl border border-stone-200/90 space-y-4">
                           
                           {/* Order Card Header */}
                           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-stone-200 pb-4">
@@ -251,13 +346,42 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                               <span className="text-xs text-stone-500 font-medium">
                                 {new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                               </span>
-                              <span className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border ${
-                                ord.order_status === 'delivered' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-900 border-amber-200'
-                              }`}>
-                                {ord.order_status || 'Processing'}
+                              <span className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border ${getOrderStatusBadge(ord.order_status)}`}>
+                                {String(ord.order_status || 'Processing').replace(/_/g, ' ')}
                               </span>
                             </div>
                           </div>
+
+                          {/* 5-Stage Shipment Progress Bar (Hidden when Cancelled) */}
+                          {statusKey !== 'cancelled' ? (
+                            <div className="bg-white rounded-xl p-3 border border-stone-200/70">
+                              <div className="grid grid-cols-5 gap-1 text-center">
+                                {ORDER_STEPS.map((st, idx) => {
+                                  const isDone = stepIdx >= idx;
+                                  const isCurrent = stepIdx === idx;
+                                  return (
+                                    <div key={st.key} className="space-y-1">
+                                      <div className={`h-1.5 rounded-full transition-all ${
+                                        isDone ? (statusKey === 'delivered' ? 'bg-emerald-600' : 'bg-amber-800') : 'bg-stone-200'
+                                      }`} />
+                                      <span className={`text-[9px] sm:text-[10px] block truncate ${
+                                        isCurrent ? 'font-extrabold text-amber-900' : (isDone ? 'font-bold text-stone-700' : 'text-stone-400 font-medium')
+                                      }`}>
+                                        {st.label}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="bg-rose-50/80 border border-rose-200 rounded-xl px-3.5 py-2 text-[11px] text-rose-800 font-medium flex items-center gap-2">
+                              <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                              <span>
+                                Order Cancelled{ord.cancel_reason ? ` — Reason: ${ord.cancel_reason}` : ''}
+                              </span>
+                            </div>
+                          )}
 
                           {/* Order Items List */}
                           <div className="space-y-3">
@@ -275,18 +399,47 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                             ))}
                           </div>
 
-                          {/* Order Summary Footer */}
-                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-t border-stone-200 pt-3 gap-2 text-xs">
-                            <div className="text-stone-600">
-                              Payment: <span className="font-bold uppercase text-stone-900">{ord.payment_method || 'COD'}</span>
+                          {/* Order Summary & Actions Footer */}
+                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-t border-stone-200 pt-4 gap-3 text-xs">
+                            <div className="space-y-1">
+                              <div className="text-stone-600">
+                                Payment: <span className="font-bold uppercase text-stone-900">{ord.payment_method || 'COD'}</span>
+                              </div>
+                              <div>
+                                Total Amount: <span className="text-sm font-bold font-mono text-amber-900">₹{Number(ord.total_amount).toLocaleString('en-IN')}</span>
+                              </div>
                             </div>
-                            <div className="text-right">
-                              Total Amount: <span className="text-sm font-bold font-mono text-amber-900">₹{Number(ord.total_amount).toLocaleString('en-IN')}</span>
+
+                            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                              <button
+                                type="button"
+                                onClick={() => downloadOrderInvoicePDF(ord, currentUser)}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-stone-900 hover:bg-amber-900 text-white text-[11px] font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer shadow-xs"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                <span>Download Invoice (PDF)</span>
+                              </button>
+
+                              {canCancel && (
+                                <button
+                                  type="button"
+                                  disabled={cancellingOrderId === ord.id}
+                                  onClick={() => {
+                                    setCancelReason('Ordered by mistake');
+                                    setCancelModalOrder(ord);
+                                  }}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                                >
+                                  <XCircle className="w-3.5 h-3.5" />
+                                  <span>{cancellingOrderId === ord.id ? 'Cancelling...' : 'Cancel Order'}</span>
+                                </button>
+                              )}
                             </div>
                           </div>
 
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
 
@@ -403,6 +556,65 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
 
         </div>
       </div>
+
+      {/* Cancel Order Confirmation Modal */}
+      {cancelModalOrder && (
+        <div className="fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-stone-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+              <div className="flex items-center gap-2 text-rose-700 font-bold text-sm">
+                <XCircle className="w-5 h-5" />
+                <span>Cancel Order {cancelModalOrder.order_number}</span>
+              </div>
+              <button
+                onClick={() => setCancelModalOrder(null)}
+                className="text-stone-400 hover:text-stone-700 p-1 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Are you sure you want to cancel this order? Please select a reason below:
+            </p>
+
+            <div className="space-y-2 text-xs">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                Reason for Cancellation
+              </label>
+              <select
+                value={cancelReason}
+                onChange={(e) => setCancelReason(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl font-semibold text-stone-800 outline-none focus:border-rose-500"
+              >
+                <option value="Ordered by mistake">Ordered by mistake</option>
+                <option value="Found a better price or alternate item">Found a better price or alternate item</option>
+                <option value="Expected delivery time is too long">Expected delivery time is too long</option>
+                <option value="Need to change delivery address or contact details">Need to change delivery address</option>
+                <option value="No longer required">No longer required</option>
+              </select>
+            </div>
+
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setCancelModalOrder(null)}
+                className="flex-1 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs rounded-xl cursor-pointer"
+              >
+                Keep Order
+              </button>
+              <button
+                type="button"
+                disabled={cancellingOrderId === cancelModalOrder.id}
+                onClick={handleConfirmCancelOrder}
+                className="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer disabled:opacity-50"
+              >
+                {cancellingOrderId === cancelModalOrder.id ? 'Cancelling...' : 'Confirm Cancel'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

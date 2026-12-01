@@ -172,6 +172,7 @@ const getCollectionAliases = (id) => {
 export default function CollectionDetailPage({
   collectionId = 'paintings',
   selectedSubcategory = null,
+  selectedSubSubcategory = null,
   onBackToCollections,
   onAddToCart,
   onSelectProduct,
@@ -184,10 +185,12 @@ export default function CollectionDetailPage({
   const [productsList, setProductsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeSub, setActiveSub] = useState(selectedSubcategory);
+  const [activeSubSub, setActiveSubSub] = useState(selectedSubSubcategory);
 
   useEffect(() => {
     setActiveSub(selectedSubcategory);
-  }, [selectedSubcategory, collectionId]);
+    setActiveSubSub(selectedSubSubcategory);
+  }, [selectedSubcategory, selectedSubSubcategory, collectionId]);
 
   useEffect(() => {
     setLoading(true);
@@ -265,8 +268,8 @@ export default function CollectionDetailPage({
     };
   }, [collectionId, normalizedKey, collectionsList, categoriesList]);
 
-  // Subcategories list for current category/collection (strictly from database, no fake defaults)
-  const currentSubcategories = useMemo(() => {
+  // Subcategories & Sub-Subcategories map for current category/collection
+  const { currentSubcategories, subSubMap } = useMemo(() => {
     const raw = decodeURIComponent(collectionId || '').toLowerCase().trim();
     const clean = raw.replace(/[^a-z0-9]/g, '');
     
@@ -276,8 +279,11 @@ export default function CollectionDetailPage({
       const cName = (c.name || '').toLowerCase().trim();
       return cSlug === raw || cName === raw || cSlug.replace(/[^a-z0-9]/g, '') === clean;
     });
-    if (dbCat && Array.isArray(dbCat.subcategories) && dbCat.subcategories.length > 0) {
-      return dbCat.subcategories;
+    if (dbCat) {
+      return {
+        currentSubcategories: Array.isArray(dbCat.subcategories) ? dbCat.subcategories : [],
+        subSubMap: (dbCat.sub_subcategories && typeof dbCat.sub_subcategories === 'object') ? dbCat.sub_subcategories : {}
+      };
     }
 
     // Check collections database
@@ -287,11 +293,37 @@ export default function CollectionDetailPage({
       return cSlug === raw || cTitle === raw || cSlug.replace(/[^a-z0-9]/g, '') === clean;
     });
     if (dbCol && Array.isArray(dbCol.subcategories) && dbCol.subcategories.length > 0) {
-      return dbCol.subcategories;
+      return {
+        currentSubcategories: dbCol.subcategories,
+        subSubMap: {}
+      };
     }
 
-    return [];
+    return { currentSubcategories: [], subSubMap: {} };
   }, [collectionId, categoriesList, collectionsList]);
+
+  // Sub-subcategories relevant to activeSub (or flattened with parent ref when viewing All)
+  const currentSubSubcategories = useMemo(() => {
+    if (activeSub && Array.isArray(subSubMap[activeSub])) {
+      return subSubMap[activeSub].map((label) => ({ label, parentSub: activeSub }));
+    }
+    if (!activeSub && subSubMap && typeof subSubMap === 'object') {
+      const flat = [];
+      const seen = new Set();
+      Object.entries(subSubMap).forEach(([parentSub, items]) => {
+        if (Array.isArray(items)) {
+          items.forEach((label) => {
+            if (label && !seen.has(label)) {
+              seen.add(label);
+              flat.push({ label, parentSub });
+            }
+          });
+        }
+      });
+      return flat;
+    }
+    return [];
+  }, [activeSub, subSubMap]);
 
   // Strict & Accurate Product Filtering
   const collectionProducts = useMemo(() => {
@@ -303,6 +335,7 @@ export default function CollectionDetailPage({
       const pColSlug = (product.collection_slug || '').toLowerCase().trim();
       const pCat = (product.category || '').toLowerCase().trim();
       const pSub = (product.subcategory || '').toLowerCase().trim();
+      const pSubSub = (product.sub_subcategory || '').toLowerCase().trim();
       const pName = (product.name || '').toLowerCase().trim();
 
       const cleanCat = pCat.replace(/[^a-z0-9]/g, '');
@@ -322,6 +355,7 @@ export default function CollectionDetailPage({
       if (cleanCat !== '' && cleanId !== '' && (cleanCat === cleanId || cleanCat.includes(cleanId) || cleanId.includes(cleanCat))) return true;
       if (cleanCol !== '' && cleanId !== '' && (cleanCol === cleanId || cleanCol.includes(cleanId) || cleanId.includes(cleanCol))) return true;
       if (cleanSub !== '' && cleanId !== '' && (cleanSub === cleanId || cleanSub.includes(cleanId) || cleanId.includes(cleanSub))) return true;
+      if (pSubSub !== '' && cleanId !== '' && pSubSub.replace(/[^a-z0-9]/g, '') === cleanId) return true;
 
       // 3. Fallback name check for specific collection terms (e.g. product name explicitly contains "diya")
       if (cleanId === 'diya' || cleanId === 'diyas') {
@@ -332,27 +366,47 @@ export default function CollectionDetailPage({
     });
   }, [collectionId, productsList]);
 
-  // Sub-category specific filtered products
+  // Sub-category & Sub-Sub-category specific filtered products
   const displayProducts = useMemo(() => {
-    if (!activeSub) return collectionProducts;
-    const target = activeSub.toLowerCase().trim();
+    let list = collectionProducts;
 
-    const matches = collectionProducts.filter(p => {
-      const pName = (p.name || '').toLowerCase();
-      const pDesc = (p.description || '').toLowerCase();
-      const pMat = (p.material || '').toLowerCase();
-      const pBadge = (p.badge || '').toLowerCase();
-      const pSub = (p.subcategory || '').toLowerCase();
+    if (activeSub) {
+      const target = activeSub.toLowerCase().trim();
+      const matches = list.filter(p => {
+        const pName = (p.name || '').toLowerCase();
+        const pDesc = (p.description || '').toLowerCase();
+        const pMat = (p.material || '').toLowerCase();
+        const pBadge = (p.badge || '').toLowerCase();
+        const pSub = (p.subcategory || '').toLowerCase();
 
-      const keywords = target.split(' ').filter(k => k.length > 2);
-      return pSub.includes(target) || 
-             pName.includes(target) || 
-             pBadge.includes(target) ||
-             keywords.some(k => pName.includes(k) || pDesc.includes(k) || pMat.includes(k));
-    });
+        const keywords = target.split(' ').filter(k => k.length > 2);
+        return pSub === target ||
+               pSub.includes(target) || 
+               pName.includes(target) || 
+               pBadge.includes(target) ||
+               keywords.some(k => pName.includes(k) || pDesc.includes(k) || pMat.includes(k));
+      });
+      list = matches.length > 0 ? matches : list;
+    }
 
-    return matches.length > 0 ? matches : collectionProducts;
-  }, [collectionProducts, activeSub]);
+    if (activeSubSub) {
+      const targetSubSub = activeSubSub.toLowerCase().trim();
+      const hasExplicitSubSub = list.some(p => (p.sub_subcategory || '').trim() !== '');
+      const subMatches = list.filter(p => {
+        const pSS = (p.sub_subcategory || '').toLowerCase().trim();
+        if (pSS === targetSubSub || pSS.includes(targetSubSub)) return true;
+        if (hasExplicitSubSub) return false;
+        const pName = (p.name || '').toLowerCase();
+        const pDesc = (p.description || '').toLowerCase();
+        const pBadge = (p.badge || '').toLowerCase();
+        const keywords = targetSubSub.split(' ').filter(k => k.length > 2);
+        return pName.includes(targetSubSub) || pBadge.includes(targetSubSub) || keywords.some(k => pName.includes(k) || pDesc.includes(k));
+      });
+      return subMatches;
+    }
+
+    return list;
+  }, [collectionProducts, activeSub, activeSubSub]);
 
   if (loading) {
     return <PageLoader text="Loading collection artifacts..." />;
@@ -393,11 +447,15 @@ export default function CollectionDetailPage({
           <div className="max-w-2xl space-y-4">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-400">
               <Sparkles className="w-4 h-4" />
-              <span>{activeSub ? `Sub-Category: ${activeSub}` : info.badge}</span>
+              <span>
+                {activeSubSub
+                  ? `${activeSub ? activeSub + ' • ' : ''}${activeSubSub}`
+                  : (activeSub ? `Sub-Category: ${activeSub}` : info.badge)}
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-100 tracking-tight leading-tight">
-              {activeSub ? `${activeSub}` : info.title}
+              {activeSubSub || activeSub || info.title}
             </h1>
 
             <p className="text-stone-300 text-sm sm:text-base leading-relaxed font-light">
@@ -422,9 +480,10 @@ export default function CollectionDetailPage({
         </div>
       </div>
 
-      {/* Interactive Sub-Category Filter Pill Bar */}
+      {/* Interactive Sub-Category & Sub-Sub-Category Filter Pill Bars */}
       {currentSubcategories.length > 0 && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-3">
+          {/* Level 2: Sub-Categories Tab Bar */}
           <div className="bg-white p-3 rounded-2xl border border-stone-200/80 shadow-xs flex items-center gap-2 overflow-x-auto scrollbar-none">
             <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 shrink-0 pr-2 border-r border-stone-200">
               <Tag className="w-3.5 h-3.5" />
@@ -432,7 +491,10 @@ export default function CollectionDetailPage({
             </div>
 
             <button
-              onClick={() => setActiveSub(null)}
+              onClick={() => {
+                setActiveSub(null);
+                setActiveSubSub(null);
+              }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 !activeSub 
                   ? 'bg-amber-900 text-white shadow-xs' 
@@ -447,7 +509,11 @@ export default function CollectionDetailPage({
               return (
                 <button
                   key={idx}
-                  onClick={() => setActiveSub(isActive ? null : sub)}
+                  onClick={() => {
+                    const nextSub = isActive ? null : sub;
+                    setActiveSub(nextSub);
+                    setActiveSubSub(null);
+                  }}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     isActive 
                       ? 'bg-amber-900 text-white shadow-xs' 
@@ -459,6 +525,49 @@ export default function CollectionDetailPage({
               );
             })}
           </div>
+
+          {/* Level 3: Sub-Sub-Categories Tab Bar directly below Sub-Categories */}
+          {currentSubSubcategories.length > 0 && (
+            <div className="bg-[#FAF6F0] p-3 rounded-2xl border border-[#EADBCA] shadow-2xs flex items-center gap-2 overflow-x-auto scrollbar-none">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-stone-700 shrink-0 pr-2 border-r border-stone-300">
+                <Tag className="w-3.5 h-3.5 text-amber-800" />
+                <span>Sub-Sub-Categories:</span>
+              </div>
+
+              <button
+                onClick={() => setActiveSubSub(null)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  !activeSubSub
+                    ? 'bg-stone-900 text-white shadow-xs'
+                    : 'bg-white text-stone-700 border border-stone-200 hover:bg-amber-50 hover:text-amber-900'
+                }`}
+              >
+                All {activeSub || info.title}
+              </button>
+
+              {currentSubSubcategories.map((ssObj, idx) => {
+                const isSSActive = activeSubSub === ssObj.label;
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      if (!activeSub && ssObj.parentSub) {
+                        setActiveSub(ssObj.parentSub);
+                      }
+                      setActiveSubSub(isSSActive ? null : ssObj.label);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                      isSSActive
+                        ? 'bg-stone-900 text-white shadow-xs'
+                        : 'bg-white text-stone-700 border border-stone-200 hover:bg-amber-50 hover:text-amber-900'
+                    }`}
+                  >
+                    {ssObj.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
@@ -467,7 +576,9 @@ export default function CollectionDetailPage({
         <div className="flex items-center justify-between border-b border-stone-200 pb-4 mb-8">
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
-              {activeSub ? `Artifacts in ${activeSub}` : `Artifacts in ${info.title}`}
+              {activeSubSub
+                ? `Artifacts in ${activeSubSub}`
+                : (activeSub ? `Artifacts in ${activeSub}` : `Artifacts in ${info.title}`)}
             </h2>
             <p className="text-xs text-stone-500 mt-1">
               Handcrafted artisanal artifacts ready for dispatch

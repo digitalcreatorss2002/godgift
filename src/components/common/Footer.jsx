@@ -100,9 +100,7 @@ export default function Footer({ onNavigate }) {
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-stone-400">
               <li><a href="#about" onClick={(e) => handleNav(e, 'about')} className="hover:text-amber-400 transition-colors">About Our Legacy</a></li>
-              <li><a href="#profile" onClick={(e) => handleNav(e, 'profile')} className="hover:text-amber-400 transition-colors">Track Order</a></li>
-              <li className="text-stone-400 cursor-default select-none">Pan-India Express Shipping</li>
-              <li><a href="#returns" onClick={(e) => handleNav(e, 'returns')} className="hover:text-amber-400 transition-colors">Easy Returns & Refunds</a></li>
+              <li><a href="#orders" onClick={(e) => handleNav(e, 'orders')} className="hover:text-amber-400 transition-colors">Track Order</a></li>
               <li><a href="#terms" onClick={(e) => handleNav(e, 'terms')} className="hover:text-amber-400 transition-colors">Terms & Conditions</a></li>
               <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="hover:text-amber-400 transition-colors">Contact Support</a></li>
             </ul>
@@ -157,7 +155,7 @@ export default function Footer({ onNavigate }) {
           <div className="flex items-center space-x-4">
             <a href="#terms" onClick={(e) => handleNav(e, 'terms')} className="hover:text-stone-300">Terms & Conditions</a>
             <span>•</span>
-            <a href="#returns" onClick={(e) => handleNav(e, 'returns')} className="hover:text-stone-300">Return & Refund Policy</a>
+            <a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="hover:text-stone-300">Contact Support</a>
           </div>
         </div>
 
