@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, Sparkles, ArrowRight } from 'lucide-react';
 import { fetchProducts, getImageSrc } from '../../services/api';
 import { MOCK_PRODUCTS } from '../../data/mockProducts';
+import { LotusJaaliPatternBackground } from '../common/BackgroundIllustrations';
 
 export default function HomeProductSlider({ onSelectProduct }) {
   const [slides, setSlides] = useState([]);
@@ -11,11 +12,17 @@ export default function HomeProductSlider({ onSelectProduct }) {
   useEffect(() => {
     fetchProducts().then((res) => {
       const source = Array.isArray(res) && res.length > 0 ? res : MOCK_PRODUCTS;
+      // Prioritize explicitly flagged Homepage Slider products (is_slider === 1)
+      const sliderSelected = source.filter((p) => Number(p.is_slider) === 1);
+      if (sliderSelected.length > 0) {
+        setSlides(sliderSelected);
+        return;
+      }
+      // Fallback only if no product is checked for slider yet
       const heroSlides = source.filter(
         (p) => Number(p.is_hero) === 1 || Number(p.is_bestseller) === 1
       );
-      const selected = heroSlides.length >= 2 ? heroSlides.slice(0, 6) : source.slice(0, 6);
-      setSlides(selected);
+      setSlides(heroSlides.length >= 2 ? heroSlides.slice(0, 6) : source.slice(0, 6));
     });
   }, []);
 
@@ -40,56 +47,61 @@ export default function HomeProductSlider({ onSelectProduct }) {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div className="bg-white border border-stone-200/90 shadow-sm overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[380px] sm:min-h-[450px]">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="relative bg-[#F5EDE2] rounded-3xl border border-[#EADBCA] shadow-sm overflow-hidden">
+        <LotusJaaliPatternBackground className="text-amber-900/6" />
+
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[360px] sm:min-h-[430px]">
           
-          {/* Left: Clean Full-Bleed Product Photography (~60% width) */}
-          <div className="lg:col-span-7 relative bg-stone-100 min-h-[280px] sm:min-h-[380px] lg:min-h-[460px] overflow-hidden group">
-            <img
-              key={activeSlide.id}
-              src={getImageSrc(activeSlide.image, activeSlide.name)}
-              alt={activeSlide.name}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103 animate-fadeIn"
-            />
+          {/* Left: Soft Framed Product Image Area matching warm background */}
+          <div className="lg:col-span-7 relative p-4 sm:p-6 flex items-center justify-center group">
+            <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[400px] rounded-2xl overflow-hidden bg-[#FAF6F0] border border-[#EADBCA]/80 shadow-xs">
+              <img
+                key={activeSlide.id}
+                src={getImageSrc(activeSlide.image, activeSlide.name)}
+                alt={activeSlide.name}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103 animate-fadeIn"
+              />
 
-            {activeSlide.badge && (
-              <span className="absolute top-4 left-4 px-3 py-1 bg-white/95 backdrop-blur-xs text-stone-900 text-[10px] font-bold uppercase tracking-widest shadow-xs border border-stone-200">
-                {activeSlide.badge}
-              </span>
-            )}
+              {activeSlide.badge && (
+                <span className="absolute top-3 left-3 px-3 py-1 bg-[#FAF6F0]/95 backdrop-blur-xs text-amber-950 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-xs border border-[#EADBCA]">
+                  {activeSlide.badge}
+                </span>
+              )}
 
-            {/* Subtle Side Prev / Next Arrows */}
-            {slides.length > 1 && (
-              <>
-                <button
-                  onClick={handlePrev}
-                  aria-label="Previous featured product"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleNext}
-                  aria-label="Next featured product"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </>
-            )}
+              {/* Side Prev / Next Arrows */}
+              {slides.length > 1 && (
+                <>
+                  <button
+                    onClick={handlePrev}
+                    aria-label="Previous featured product"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FAF6F0]/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border border-[#EADBCA]"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleNext}
+                    aria-label="Next featured product"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FAF6F0]/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border border-[#EADBCA]"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
-          {/* Right: Editorial White Panel matching Reference Design */}
-          <div className="lg:col-span-5 bg-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative">
+          {/* Right: Matching Heritage Cream Editorial Panel */}
+          <div className="lg:col-span-5 px-6 pb-8 pt-2 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div className="space-y-4 my-auto">
-              {/* Subtle Category / Subcategory Eyebrow */}
-              <span className="text-xs font-medium text-stone-500 tracking-wide block capitalize">
-                {activeSlide.subcategory || activeSlide.category || 'Signature Creation'}
-              </span>
+              {/* Subtle Category Eyebrow */}
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-900 bg-amber-900/10 px-3 py-1 rounded-full border border-amber-900/15">
+                <Sparkles className="w-3 h-3 text-amber-800" />
+                <span>{activeSlide.subcategory || activeSlide.category || 'Signature Creation'}</span>
+              </div>
 
-              {/* Large Clean Title */}
-              <h2 className="text-2xl sm:text-4xl font-sans font-normal text-stone-900 tracking-tight leading-tight">
+              {/* Serif Headline matching brand font */}
+              <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
                 {activeSlide.name}
               </h2>
 
@@ -100,7 +112,7 @@ export default function HomeProductSlider({ onSelectProduct }) {
 
               {/* Price display */}
               <div className="flex items-baseline gap-2.5 pt-1">
-                <span className="text-lg font-mono font-bold text-stone-900">
+                <span className="text-xl font-mono font-bold text-amber-900">
                   ₹{Number(activeSlide.price || 0).toLocaleString('en-IN')}
                 </span>
                 {activeSlide.original_price && Number(activeSlide.original_price) > Number(activeSlide.price) && (
@@ -110,20 +122,21 @@ export default function HomeProductSlider({ onSelectProduct }) {
                 )}
               </div>
 
-              {/* Clean Sharp Solid Button */}
-              <div className="pt-3">
+              {/* Brand Matched CTA Button */}
+              <div className="pt-2">
                 <button
                   onClick={() => onSelectProduct && onSelectProduct(activeSlide)}
-                  className="inline-flex items-center justify-center px-8 py-3.5 bg-stone-950 hover:bg-amber-900 text-white text-[11px] font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-3 bg-amber-900 hover:bg-stone-950 text-white text-xs font-bold uppercase tracking-widest rounded-full shadow-md transition-all transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  SHOP NOW
+                  <span>Shop Now</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
             {/* Bottom Controls: Pagination Dots + Vertical Divider + Pause/Play Toggle */}
             {slides.length > 1 && (
-              <div className="pt-8 flex items-center gap-3 text-stone-600">
+              <div className="pt-6 flex items-center gap-3 text-stone-600">
                 <div className="flex items-center gap-2">
                   {slides.map((_, idx) => {
                     const isActive = idx === currentIdx;
@@ -134,20 +147,20 @@ export default function HomeProductSlider({ onSelectProduct }) {
                         aria-label={`View slide ${idx + 1}`}
                         className={`rounded-full transition-all cursor-pointer ${
                           isActive
-                            ? 'w-2.5 h-2.5 bg-stone-900'
-                            : 'w-2 h-2 border border-stone-400 bg-transparent hover:border-stone-800'
+                            ? 'w-6 h-2 bg-amber-900'
+                            : 'w-2 h-2 bg-amber-900/25 hover:bg-amber-900/60'
                         }`}
                       />
                     );
                   })}
                 </div>
 
-                <span className="h-4 w-px bg-stone-300 mx-1" />
+                <span className="h-4 w-px bg-[#D8C7B3] mx-1" />
 
                 <button
                   onClick={() => setIsPaused((prev) => !prev)}
                   aria-label={isPaused ? 'Play product slider' : 'Pause product slider'}
-                  className="p-1 text-stone-600 hover:text-stone-950 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-amber-900/10 text-amber-950 transition-colors cursor-pointer"
                 >
                   {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 </button>
@@ -160,4 +173,3 @@ export default function HomeProductSlider({ onSelectProduct }) {
     </section>
   );
 }
-

@@ -351,14 +351,40 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
               </div>
 
               <div className="text-xs leading-relaxed text-stone-600 bg-white p-4 rounded-2xl border border-stone-200/80">
-                {activeTab === 'specs' && (
-                  <div className="grid grid-cols-2 gap-3">
-                    <div><span className="font-bold text-stone-900 block">Material:</span> {product.material || 'Pure Devotional Metallurgy'}</div>
-                    <div><span className="font-bold text-stone-900 block">Craftsmanship:</span> 100% Handcrafted Human Artistry</div>
-                    <div><span className="font-bold text-stone-900 block">Finish:</span> Antique Gold Lacquer</div>
-                    <div><span className="font-bold text-stone-900 block">Origin:</span> New Delhi, India</div>
-                  </div>
-                )}
+                {activeTab === 'specs' && (() => {
+                  let specs = [];
+                  if (Array.isArray(product.specifications_list) && product.specifications_list.length > 0) {
+                    specs = product.specifications_list;
+                  } else if (product.specifications) {
+                    try {
+                      const parsed = typeof product.specifications === 'string'
+                        ? JSON.parse(product.specifications)
+                        : product.specifications;
+                      if (Array.isArray(parsed)) {
+                        specs = parsed.filter(sp => sp && sp.label && sp.value);
+                      }
+                    } catch (e) {}
+                  }
+
+                  if (specs.length === 0) {
+                    specs = [
+                      { label: 'Material', value: product.material || 'Handcrafted Devotional Material' },
+                      { label: 'Craftsmanship', value: '100% Handcrafted Human Artistry' },
+                      { label: 'Origin', value: 'New Delhi, India' }
+                    ];
+                  }
+
+                  return (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {specs.map((sp, idx) => (
+                        <div key={idx} className="bg-stone-50/70 p-2.5 rounded-xl border border-stone-100">
+                          <span className="font-bold text-stone-900 block">{sp.label}:</span>
+                          <span className="text-stone-700">{sp.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
                 {activeTab === 'vastu' && (
                   <p>Recommended Vastu placement: East or North-East direction of your home temple, living room, or entrance for maximum spiritual harmony and prosperity.</p>
                 )}

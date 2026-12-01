@@ -415,18 +415,15 @@ export default function CollectionDetailPage({
   return (
     <div className="min-h-screen bg-brand-bg pb-20">
 
-      {/* Top Collection Hero Banner with Image Background */}
-      <div className="relative bg-stone-950 text-white min-h-[360px] sm:min-h-[420px] flex items-center overflow-hidden border-b border-stone-800">
+      {/* Top Collection Hero Banner with Full Crisp Image (No Dark Overlay / Blur) */}
+      <div className="relative text-white min-h-[360px] sm:min-h-[420px] flex items-center overflow-hidden border-b border-stone-200">
         <div className="absolute inset-0">
           <img
             src={info.bannerImage}
             alt={info.title}
-            className="w-full h-full object-cover opacity-25 scale-105 filter blur-xs"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/90 to-transparent" />
         </div>
-
-        <LotusJaaliPatternBackground className="text-amber-500/10" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full z-10">
           <button
@@ -438,14 +435,14 @@ export default function CollectionDetailPage({
                 window.location.hash = `#${targetRoute}`;
               }
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900/80 hover:bg-amber-900 text-stone-300 hover:text-white text-xs font-bold tracking-wider uppercase transition-all mb-6 border border-stone-700/80 cursor-pointer shadow-md"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900/80 hover:bg-amber-900 text-stone-100 hover:text-white text-xs font-bold tracking-wider uppercase transition-all mb-6 border border-white/20 cursor-pointer shadow-md"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{info.pageType === 'category' ? 'Back to Categories' : 'Back to Collections'}</span>
           </button>
 
           <div className="max-w-2xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-400">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
               <Sparkles className="w-4 h-4" />
               <span>
                 {activeSubSub
@@ -454,15 +451,15 @@ export default function CollectionDetailPage({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-100 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               {activeSubSub || activeSub || info.title}
             </h1>
 
-            <p className="text-stone-300 text-sm sm:text-base leading-relaxed font-light">
+            <p className="text-white/95 text-sm sm:text-base leading-relaxed font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
               {info.description}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-stone-400 font-medium">
+            <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-white font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
               <span className="flex items-center gap-1.5 text-stone-300 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
                 Authentic Handcrafted
