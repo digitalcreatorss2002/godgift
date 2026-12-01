@@ -17,7 +17,8 @@ export default function HomePage({
   onSelectCollection,
   onQuickView,
   onToggleWishlist,
-  wishlistItems = []
+  wishlistItems = [],
+  onNavigate
 }) {
   const handleSelectCategory = (catId) => {
     if (onSelectCollection) {
@@ -69,6 +70,7 @@ export default function HomePage({
           onAddToCart={onAddToCart}
           onToggleWishlist={onToggleWishlist}
           wishlistItems={wishlistItems}
+          onNavigate={onNavigate}
         />
 
         {/* 6. Trust & Quality Badges */}

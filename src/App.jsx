@@ -161,6 +161,11 @@ export default function App() {
     };
   }, []);
 
+  // Always scroll to top when switching pages, collections, or products
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentPage, selectedCollectionId, selectedProductId]);
+
   // Central Navigation Handler (Pushes Clean Path URLs)
   const handleNavigate = (target) => {
     if (!target) return;
@@ -318,7 +323,7 @@ export default function App() {
       case 'shop':
         return <ShopPage onAddToCart={handleAddToCart} onQuickView={handleSelectProduct} onToggleWishlist={handleToggleWishlist} wishlistItems={wishlistItems} />;
       default:
-        return <HomePage onAddToCart={handleAddToCart} onSelectCollection={handleSelectCollection} onQuickView={handleSelectProduct} onToggleWishlist={handleToggleWishlist} wishlistItems={wishlistItems} />;
+        return <HomePage onAddToCart={handleAddToCart} onSelectCollection={handleSelectCollection} onQuickView={handleSelectProduct} onToggleWishlist={handleToggleWishlist} wishlistItems={wishlistItems} onNavigate={handleNavigate} />;
     }
   };
 

@@ -7,7 +7,8 @@ export default function FeaturedProducts({
   onQuickView, 
   onAddToCart, 
   onToggleWishlist,
-  wishlistItems = [] 
+  wishlistItems = [],
+  onNavigate
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [productsList, setProductsList] = useState([]);
@@ -111,6 +112,12 @@ export default function FeaturedProducts({
       <div className="mt-10 text-center">
         <a
           href="#shop"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('shop');
+            }
+          }}
           className="inline-flex items-center gap-2.5 bg-white hover:bg-stone-50 text-stone-900 font-bold text-sm sm:text-base px-8 py-3.5 rounded-full border border-stone-300 shadow-xs hover:border-amber-800 transition-all group cursor-pointer"
         >
           <span>Explore All {productsList.length}+ Artifacts</span>
