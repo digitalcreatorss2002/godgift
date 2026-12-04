@@ -367,7 +367,7 @@ export default function Header({
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden bg-stone-950/70 backdrop-blur-sm flex justify-end">
+        <div className="fixed inset-0 z-[60] md:hidden bg-stone-950/70 backdrop-blur-sm flex justify-end">
           <div className="w-4/5 max-w-sm bg-white h-full p-6 space-y-6 overflow-y-auto shadow-2xl border-l border-stone-200">
             
             <div className="flex items-center justify-between border-b border-stone-100 pb-4">

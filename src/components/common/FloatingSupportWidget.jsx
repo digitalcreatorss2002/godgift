@@ -16,7 +16,7 @@ export default function FloatingSupportWidget() {
 
   return (
     <div 
-      className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end font-sans"
+      className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end font-sans"
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
