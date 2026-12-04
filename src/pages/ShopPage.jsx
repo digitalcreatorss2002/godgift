@@ -52,7 +52,7 @@ export default function ShopPage({ onAddToCart, onQuickView, onToggleWishlist, w
       });
     }
 
-    return [{ id: 'all', label: 'All Artifacts', count: productsList.length }, ...mapped];
+    return [{ id: 'all', label: 'All Products', count: productsList.length }, ...mapped];
   }, [categoriesList, productsList]);
 
   const materials = useMemo(() => {
@@ -117,7 +117,7 @@ export default function ShopPage({ onAddToCart, onQuickView, onToggleWishlist, w
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 tracking-tight">
-            Devotional Artifacts Catalog
+            Devotional Products Catalog
           </h1>
 
           <p className="text-stone-600 text-xs sm:text-sm font-serif italic max-w-lg mx-auto">
@@ -152,7 +152,7 @@ export default function ShopPage({ onAddToCart, onQuickView, onToggleWishlist, w
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2 font-bold text-stone-900 text-sm font-serif">
                 <SlidersHorizontal className="w-4 h-4 text-amber-800" />
-                <span>Filter Artifacts</span>
+                <span>Filter Products</span>
               </div>
               <button onClick={resetFilters} className="text-xs font-bold text-amber-900 hover:underline flex items-center gap-1">
                 <RotateCcw className="w-3 h-3" />
@@ -299,7 +299,7 @@ export default function ShopPage({ onAddToCart, onQuickView, onToggleWishlist, w
               </div>
             ) : (
               <div className="bg-white rounded-3xl p-12 text-center border border-stone-200 space-y-3 max-w-md mx-auto">
-                <h3 className="text-lg font-serif font-bold text-stone-900">No Artifacts Found</h3>
+                <h3 className="text-lg font-serif font-bold text-stone-900">No Products Found</h3>
                 <p className="text-xs text-stone-500">Try adjusting your filters or max price slider.</p>
                 <button
                   onClick={resetFilters}

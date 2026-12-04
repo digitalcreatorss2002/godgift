@@ -140,7 +140,7 @@ export default function CartPage({
       payment_method: checkoutData.payment_method,
       items: cartItems.map(item => ({
         product_id: item.product.id,
-        product_name: item.product.name,
+        product_name: item.variantLabel ? `${item.product.name} (${item.variantLabel})` : item.product.name,
         quantity: item.quantity,
         price: item.product.price
       }))
@@ -174,7 +174,7 @@ export default function CartPage({
             Your Shopping Cart
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto font-serif italic">
-            Review your chosen divine artifacts before proceeding to express insured delivery across India.
+            Review your chosen divine products before proceeding to express insured delivery across India.
           </p>
         </div>
       </div>
@@ -196,7 +196,7 @@ export default function CartPage({
               onClick={() => onNavigate && onNavigate('shop')}
               className="px-8 py-3.5 bg-amber-900 hover:bg-stone-950 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>Explore Devotional Artifacts</span>
+              <span>Explore Devotional Products</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -221,9 +221,11 @@ export default function CartPage({
 
               {/* Items Card List */}
               <div className="space-y-4">
-                {cartItems.map((item) => (
+                {cartItems.map((item) => {
+                  const itemKey = item.cartKey || String(item.product.id);
+                  return (
                   <div 
-                    key={item.product.id}
+                    key={itemKey}
                     className="bg-white p-4 sm:p-6 rounded-2xl border border-stone-200/90 shadow-xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center"
                   >
                     <img 
@@ -239,8 +241,14 @@ export default function CartPage({
                         </h3>
                       </div>
 
+                      {item.variantLabel && (
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-50 border border-amber-200 text-amber-950 text-[11px] font-bold rounded-md">
+                          {item.variantLabel}
+                        </div>
+                      )}
+
                       <p className="text-xs text-stone-500 font-medium flex items-center gap-2 flex-wrap">
-                        <span>Material: <strong className="text-stone-800">{item.product.material || 'Devotional Artifact'}</strong></span>
+                        <span>Material: <strong className="text-stone-800">{item.product.material || 'Devotional Product'}</strong></span>
                         <span className="text-[10px] font-mono font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded border border-stone-200 uppercase">
                           SKU: {item.product.sku || ('GGA-SKU-' + item.product.id)}
                         </span>
@@ -259,14 +267,14 @@ export default function CartPage({
                       {/* Quantity Controls */}
                       <div className="flex items-center bg-stone-100 border border-stone-200 rounded-xl">
                         <button
-                          onClick={() => onUpdateQuantity && onUpdateQuantity(item.product.id, Math.max(1, item.quantity - 1))}
+                          onClick={() => onUpdateQuantity && onUpdateQuantity(itemKey, Math.max(1, item.quantity - 1))}
                           className="p-2 text-stone-600 hover:text-stone-900 cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
                         <span className="px-3 text-xs font-bold font-mono text-stone-900">{item.quantity}</span>
                         <button
-                          onClick={() => onUpdateQuantity && onUpdateQuantity(item.product.id, item.quantity + 1)}
+                          onClick={() => onUpdateQuantity && onUpdateQuantity(itemKey, item.quantity + 1)}
                           className="p-2 text-stone-600 hover:text-stone-900 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -279,7 +287,7 @@ export default function CartPage({
                           ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
                         </span>
                         <button
-                          onClick={() => onRemoveItem && onRemoveItem(item.product.id)}
+                          onClick={() => onRemoveItem && onRemoveItem(itemKey)}
                           className="p-2 text-stone-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer"
                           title="Remove item"
                         >
@@ -289,7 +297,8 @@ export default function CartPage({
 
                     </div>
                   </div>
-                ))}
+                );
+                })}
               </div>
 
               {/* Guarantees Banner */}
@@ -491,7 +500,7 @@ export default function CartPage({
                   {orderSuccess.order_number}
                 </div>
                 <p className="text-xs text-stone-500 italic max-w-md mx-auto">
-                  We have dispatched your divine artifacts order details to our packaging unit. You will receive an SMS and email update shortly.
+                  We have dispatched your divine products order details to our packaging unit. You will receive an SMS and email update shortly.
                 </p>
                 <button
                   onClick={() => {

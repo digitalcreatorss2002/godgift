@@ -197,7 +197,7 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
             Welcome, {currentUser.name}
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto font-serif italic">
-            Manage your personal profile, track recent devotional artifact orders & saved shipping preferences.
+            Manage your personal profile, track recent devotional product orders & saved shipping preferences.
           </p>
         </div>
       </div>
@@ -284,7 +284,7 @@ export default function ProfilePage({ currentUser, onLogout, onNavigate, onUpdat
                   <div className="flex items-center justify-between border-b border-stone-100 pb-4">
                     <div>
                       <h2 className="text-xl font-serif font-bold text-stone-900">Your Orders History</h2>
-                      <p className="text-xs text-stone-500">Track and review past divine artifact purchases</p>
+                      <p className="text-xs text-stone-500">Track and review past divine product purchases</p>
                     </div>
                     <span className="text-xs font-mono font-bold text-amber-900 bg-amber-900/10 px-3 py-1 rounded-full border border-amber-900/20">
                       {orders.length} Total Orders

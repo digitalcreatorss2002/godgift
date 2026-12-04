@@ -28,11 +28,16 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('specs'); // 'specs' | 'artisan' | 'vastu' | 'reviews'
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
+  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
   const [addedToast, setAddedToast] = useState(false);
 
   useEffect(() => {
     setLiveProduct(null);
     setSelectedImage(null);
+    setSelectedSizeIdx(0);
+    setSelectedColorIdx(0);
+    setQuantity(1);
     fetchProductById(productId).then(res => {
       if (res) {
         setLiveProduct(res);
@@ -49,6 +54,29 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
   }, [productId]);
 
   const product = liveProduct;
+
+  const variationsData = useMemo(() => {
+    if (!product) return { sizes: [], colors: [] };
+    if (product.variations_data && (Array.isArray(product.variations_data.sizes) || Array.isArray(product.variations_data.colors))) {
+      return {
+        sizes: product.variations_data.sizes || [],
+        colors: product.variations_data.colors || []
+      };
+    }
+    if (product.variations) {
+      try {
+        const parsed = typeof product.variations === 'string' ? JSON.parse(product.variations) : product.variations;
+        return {
+          sizes: Array.isArray(parsed?.sizes) ? parsed.sizes : [],
+          colors: Array.isArray(parsed?.colors) ? parsed.colors : []
+        };
+      } catch (e) {}
+    }
+    return { sizes: [], colors: [] };
+  }, [product]);
+
+  const selectedSize = variationsData.sizes[selectedSizeIdx] || null;
+  const selectedColor = variationsData.colors[selectedColorIdx] || null;
 
   // Extract gallery list of multiple images
   const galleryList = useMemo(() => {
@@ -83,16 +111,42 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
     return wishlistItems.some(w => w.id === product.id);
   }, [product, wishlistItems]);
 
+  const activePrice = useMemo(() => {
+    if (!product) return 0;
+    if (selectedSize && selectedSize.price != null && Number(selectedSize.price) > 0) {
+      return Number(selectedSize.price);
+    }
+    return Number(product.price || 0);
+  }, [product, selectedSize]);
+
+  const activeOriginalPrice = useMemo(() => {
+    if (!product) return null;
+    if (selectedSize && selectedSize.original_price != null && Number(selectedSize.original_price) > 0) {
+      return Number(selectedSize.original_price);
+    }
+    return product.originalPrice || product.original_price || null;
+  }, [product, selectedSize]);
+
   const handleAdd = () => {
     if (onAddToCart && product) {
-      onAddToCart(product, quantity);
+      const hasVariant = Boolean(selectedSize || selectedColor);
+      const variantPayload = hasVariant
+        ? {
+            size: selectedSize?.label || null,
+            color: selectedColor?.name || null,
+            price: activePrice,
+            original_price: activeOriginalPrice,
+            image: selectedColor?.image || product.image
+          }
+        : null;
+      onAddToCart(product, quantity, variantPayload);
       setAddedToast(true);
       setTimeout(() => setAddedToast(false), 3000);
     }
   };
 
   if (!product) {
-    return <PageLoader text="Loading sacred artifact details..." />;
+    return <PageLoader text="Loading sacred product details..." />;
   }
 
   const activeMainImg = selectedImage || product.image || galleryList[0];
@@ -255,11 +309,11 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
               <div>
                 <div className="flex items-baseline gap-3">
                   <span className="text-2xl sm:text-3xl font-serif font-extrabold text-stone-900">
-                    ₹{Number(product.price).toLocaleString('en-IN')}
+                    ₹{Number(activePrice).toLocaleString('en-IN')}
                   </span>
-                  {(product.originalPrice || product.original_price) && (
+                  {activeOriginalPrice && (
                     <span className="text-sm text-stone-400 line-through font-mono">
-                      ₹{Number(product.originalPrice || product.original_price).toLocaleString('en-IN')}
+                      ₹{Number(activeOriginalPrice).toLocaleString('en-IN')}
                     </span>
                   )}
                 </div>
@@ -268,6 +322,80 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
                 </span>
               </div>
             </div>
+
+            {/* Product Variations (Size Pills & Color Swatches) */}
+            {(variationsData.sizes.length > 0 || variationsData.colors.length > 0) && (
+              <div className="space-y-4 py-1">
+                {variationsData.sizes.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-medium text-stone-600">
+                      Size: <span className="font-bold text-stone-900">{selectedSize?.label}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                      {variationsData.sizes.map((sz, idx) => {
+                        const isActive = idx === selectedSizeIdx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setSelectedSizeIdx(idx)}
+                            className={`min-w-[68px] px-4 py-2 rounded-lg text-xs transition-all cursor-pointer ${
+                              isActive
+                                ? 'border-2 border-stone-900 bg-white text-stone-900 font-bold shadow-2xs'
+                                : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-500 font-medium'
+                            }`}
+                          >
+                            {sz.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {variationsData.colors.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-medium text-stone-600">
+                      Color: <span className="font-bold text-stone-900">{selectedColor?.name}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                      {variationsData.colors.map((cl, idx) => {
+                        const isActive = idx === selectedColorIdx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => {
+                              setSelectedColorIdx(idx);
+                              if (cl.image) setSelectedImage(cl.image);
+                            }}
+                            title={cl.name}
+                            className={`w-12 h-12 rounded-lg overflow-hidden border transition-all cursor-pointer p-0.5 bg-white ${
+                              isActive
+                                ? 'border-stone-900 ring-2 ring-stone-900 ring-offset-1 shadow-sm'
+                                : 'border-stone-200 hover:border-stone-400 opacity-85 hover:opacity-100'
+                            }`}
+                          >
+                            {cl.image ? (
+                              <img
+                                src={getImageSrc(cl.image)}
+                                alt={cl.name}
+                                className="w-full h-full object-cover rounded-md"
+                              />
+                            ) : (
+                              <div
+                                className="w-full h-full rounded-md border border-black/10"
+                                style={{ backgroundColor: cl.hex || '#8B5A2B' }}
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Quantity Selector & Add to Shopping Cart Button */}
             <div className="flex items-center gap-4">
@@ -395,11 +523,11 @@ export default function ProductDetailPage({ productId = 1, onBack, onAddToCart, 
 
         </div>
 
-        {/* Related Devotional Artifacts */}
+        {/* Related Devotional Products */}
         {relatedProducts.length > 0 && (
           <div className="mt-16 pt-10 border-t border-stone-200 space-y-6">
             <h3 className="text-xl font-serif font-bold text-stone-900">
-              Related Sacred Artifacts You May Like
+              Related Sacred Products You May Like
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((relProd) => (

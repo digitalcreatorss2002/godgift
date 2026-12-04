@@ -68,7 +68,7 @@ export default function CheckoutPage({
       return;
     }
     if (cartItems.length === 0) {
-      setError('Your cart is empty. Add artifacts before placing an order.');
+      setError('Your cart is empty. Add products before placing an order.');
       return;
     }
 
@@ -89,7 +89,7 @@ export default function CheckoutPage({
       payment_method: formData.payment_method,
       items: cartItems.map(item => ({
         product_id: item.product.id,
-        product_name: item.product.name,
+        product_name: item.variantLabel ? `${item.product.name} (${item.variantLabel})` : item.product.name,
         sku: item.product.sku || ('GGA-SKU-' + item.product.id),
         quantity: item.quantity,
         price: item.product.price
@@ -166,7 +166,7 @@ export default function CheckoutPage({
                 Thank You for Your Order!
               </h1>
               <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
-                Your devotional artifacts order has been recorded in our master workshop catalog.
+                Your devotional products order has been recorded in our master workshop catalog.
               </p>
             </div>
 
@@ -225,7 +225,7 @@ export default function CheckoutPage({
             Dedicated Order Checkout
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto font-serif italic">
-            Complete your delivery address and payment choice to dispatch your divine handcrafted artifacts.
+            Complete your delivery address and payment choice to dispatch your divine handcrafted products.
           </p>
         </div>
       </div>

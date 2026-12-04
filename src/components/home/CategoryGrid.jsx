@@ -18,7 +18,7 @@ export default function CategoryGrid({ onSelectCategory }) {
         const mapped = res.map((cat, idx) => ({
           id: cat.slug || cat.id,
           title: cat.name,
-          subtitle: cat.subtitle || 'Handcrafted Devotional Artifacts',
+          subtitle: cat.subtitle || 'Handcrafted Devotional Products',
           image: cat.image ? getImageSrc(cat.image) : '/col4.jpg',
           size: res.length === 1 ? "lg:col-span-3 h-[380px]" : (sizes[idx % sizes.length]),
           badge: "Handcrafted Art"

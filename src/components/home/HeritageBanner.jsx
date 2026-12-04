@@ -51,7 +51,7 @@ export default function HeritageBanner() {
             </h2>
 
             <p className="text-stone-300 text-sm leading-relaxed">
-              Every idol and pooja artifact at God Gift Arts is hand-cast by traditional master artisans using centuries-old lost-wax casting and hand-carving techniques. We guarantee authentic solid brass, pure sandalwood ingredients, and timeless spiritual elegance.
+              Every idol and pooja product at God Gift Arts is hand-cast by traditional master artisans using centuries-old lost-wax casting and hand-carving techniques. We guarantee authentic solid brass, pure sandalwood ingredients, and timeless spiritual elegance.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-2 text-xs font-semibold text-stone-300">

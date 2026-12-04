@@ -267,3 +267,15 @@ export async function fetchCorporateCombos() {
     return [];
   }
 }
+
+export async function fetchPromoBanners() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/promo_banners.php?t=${Date.now()}`);
+    if (!res.ok) throw new Error('Failed to fetch promotional banners');
+    const data = await res.json();
+    return Array.isArray(data.data) ? data.data : [];
+  } catch (error) {
+    console.warn('Backend API error fetching promotional banners:', error);
+    return null;
+  }
+}

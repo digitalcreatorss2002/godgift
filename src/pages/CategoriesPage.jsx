@@ -30,7 +30,7 @@ export default function CategoriesPage({ onSelectCategory }) {
           slug: cat.slug,
           num: (idx + 1).toString().padStart(2, '0'),
           name: cat.name,
-          subtitle: cat.subtitle || 'Handcrafted Devotional Artifacts',
+          subtitle: cat.subtitle || 'Handcrafted Devotional Products',
           image: cat.image,
           span: spans[idx % spans.length]
         }));
@@ -61,7 +61,7 @@ export default function CategoriesPage({ onSelectCategory }) {
           </h1>
 
           <p className="text-stone-600 text-xs sm:text-sm font-serif italic max-w-xl mx-auto leading-relaxed">
-            Explore our sacred inventory organized by physical artifact medium & material.
+            Explore our sacred inventory organized by physical product medium & material.
           </p>
         </div>
       </div>

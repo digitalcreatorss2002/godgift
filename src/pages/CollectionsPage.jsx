@@ -84,7 +84,7 @@ const FALLBACK_COLLECTION_SECTIONS = [
   {
     sectionTitle: "Heritage Craft & Material Editions",
     sectionIcon: ShieldCheck,
-    sectionSubtitle: "Limited edition sacred artifacts grouped by master craftsmanship metallurgy & stone",
+    sectionSubtitle: "Limited edition sacred products grouped by master craftsmanship metallurgy & stone",
     items: [
       {
         id: "solid-brass-edition",

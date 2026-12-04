@@ -52,7 +52,7 @@ export default function SearchModal({ isOpen, onClose, onSelectProduct, onAddToC
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search all 50 artifacts (e.g. Ganesha, Copper Kalash, Guru Ji Mala)..."
+            placeholder="Search all 50 products (e.g. Ganesha, Copper Kalash, Guru Ji Mala)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-transparent text-stone-900 placeholder-stone-400 font-medium focus:outline-none text-base"
@@ -153,7 +153,7 @@ export default function SearchModal({ isOpen, onClose, onSelectProduct, onAddToC
                 /* No Results Found State */
                 <div className="py-8 text-center space-y-2">
                   <div className="text-stone-400 text-sm font-medium">
-                    No artifacts found for "<span className="text-stone-900 font-bold">{searchTerm}</span>"
+                    No products found for "<span className="text-stone-900 font-bold">{searchTerm}</span>"
                   </div>
                   <p className="text-xs text-stone-500">
                     Try searching for "Ganesha", "Copper Puja Set", "Oil Painting", or "Guru Ji Mala".

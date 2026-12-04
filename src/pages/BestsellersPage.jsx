@@ -85,7 +85,7 @@ export default function BestsellersPage({ onAddToCart, onQuickView, onToggleWish
   }, [productsList, topRanked, selectedFilter]);
 
   if (loading) {
-    return <PageLoader text="Loading top rated devotional artifacts..." />;
+    return <PageLoader text="Loading top rated devotional products..." />;
   }
 
   return (
@@ -104,7 +104,7 @@ export default function BestsellersPage({ onAddToCart, onQuickView, onToggleWish
 
           <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-900/10 border border-amber-900/20 text-amber-900 text-xs font-bold uppercase tracking-widest">
             <Trophy className="w-3.5 h-3.5 text-amber-700" />
-            <span>Devotees' Most Loved Artifacts</span>
+            <span>Devotees' Most Loved Products</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-stone-900 leading-tight">

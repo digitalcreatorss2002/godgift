@@ -1,51 +1,62 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Copy, Check, Tag, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Copy, Check, Tag, Sparkles } from 'lucide-react';
+import { fetchPromoBanners, getImageSrc } from '../../services/api';
+
+const DEFAULT_SLIDES = [
+  {
+    id: 1,
+    tag: "Festive Season Special",
+    title: "Devotional Festive Mahotsav — Up to 30% OFF",
+    subtitle: "Flat 30% discount on all Hand-Cast Brass Idols & Antique Diyas.",
+    code: "FESTIVE30",
+    validity: "Valid on orders above ₹1,999",
+    ctaText: "Shop Festive Sale",
+    ctaLink: "#featured-products",
+    image: "/offer1.png"
+  },
+  {
+    id: 2,
+    tag: "Free Gift Offer",
+    title: "Complimentary Pure Copper Kalash with Every Order",
+    subtitle: "Get an authentic engraved copper kalash free on purchase above ₹2,999.",
+    code: "FREECOPPER",
+    validity: "Auto-applied at checkout",
+    ctaText: "Claim Free Gift",
+    ctaLink: "#featured-products",
+    image: "/offer2.png"
+  },
+  {
+    id: 3,
+    tag: "Corporate & Festive Gifting",
+    title: "Flat 20% OFF Corporate Gifting Hampers",
+    subtitle: "Custom logo greeting cards & luxury velvet gift box packaging included.",
+    code: "BULK20",
+    validity: "Minimum order 10 hamper sets",
+    ctaText: "Inquire Hampers",
+    ctaLink: "#corporate-gifting",
+    image: "/offer3.png"
+  }
+];
 
 export default function OfferBannerSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [copiedCode, setCopiedCode] = useState(null);
+  const [slides, setSlides] = useState(DEFAULT_SLIDES);
 
-  const slides = [
-    {
-      id: 1,
-      tag: "Festive Season Special",
-      title: "Devotional Festive Mahotsav — Up to 30% OFF",
-      subtitle: "Flat 30% discount on all Hand-Cast Brass Idols & Antique Diyas.",
-      code: "FESTIVE30",
-      validity: "Valid on orders above ₹1,999",
-      badgeColor: "bg-amber-400 text-stone-950",
-      ctaText: "Shop Festive Sale",
-      ctaLink: "#featured-products",
-      image: "/offer1.png"
-    },
-    {
-      id: 2,
-      tag: "Free Gift Offer",
-      title: "Complimentary Pure Copper Kalash with Every Order",
-      subtitle: "Get an authentic engraved copper kalash free on purchase above ₹2,999.",
-      code: "FREECOPPER",
-      validity: "Auto-applied at checkout",
-      badgeColor: "bg-emerald-400 text-stone-950",
-      ctaText: "Claim Free Gift",
-      ctaLink: "#featured-products",
-      image: "/offer2.png"
-    },
-    {
-      id: 3,
-      tag: "Corporate & Festive Gifting",
-      title: "Flat 20% OFF Corporate Gifting Hampers",
-      subtitle: "Custom logo greeting cards & luxury velvet gift box packaging included.",
-      code: "BULK20",
-      validity: "Minimum order 10 hamper sets",
-      badgeColor: "bg-rose-400 text-stone-950",
-      ctaText: "Inquire Hampers",
-      ctaLink: "#corporate-gifting",
-      image: "/offer3.png"
-    }
-  ];
+  useEffect(() => {
+    let isMounted = true;
+    fetchPromoBanners().then((data) => {
+      if (isMounted && Array.isArray(data) && data.length > 0) {
+        setSlides(data);
+        setCurrentSlide(0);
+      }
+    });
+    return () => { isMounted = false; };
+  }, []);
 
   // Auto-play timer
   useEffect(() => {
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 6000);
@@ -58,8 +69,10 @@ export default function OfferBannerSlider() {
     setTimeout(() => setCopiedCode(null), 2500);
   };
 
-  // const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
-  // const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+
+  if (!slides.length) return null;
 
   return (
     <section id="offers" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -78,7 +91,7 @@ export default function OfferBannerSlider() {
                 {/* 100% Full Cover Offer Banner Background Image (No Dark Black Overlay) */}
                 <div className="absolute inset-0 overflow-hidden">
                   <img
-                    src={slide.image}
+                    src={getImageSrc(slide.image)}
                     alt={slide.title}
                     className="w-full h-full object-cover scale-100"
                   />
@@ -88,63 +101,62 @@ export default function OfferBannerSlider() {
                 <div className="relative z-20 p-8 sm:p-12 max-w-2xl text-white space-y-4">
 
                   {/* Offer Tag Badge */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/20">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{slide.tag}</span>
-                  </div>
+                  {slide.tag && (
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/20">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <span>{slide.tag}</span>
+                    </div>
+                  )}
 
                   {/* Title & Subtitle */}
                   <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white leading-tight drop-shadow-md">
                     {slide.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-stone-200 font-normal leading-relaxed max-w-lg drop-shadow-xs">
-                    {slide.subtitle}
-                  </p>
+                  {slide.subtitle && (
+                    <p className="text-xs sm:text-sm text-stone-200 font-normal leading-relaxed max-w-lg drop-shadow-xs">
+                      {slide.subtitle}
+                    </p>
+                  )}
 
                   {/* Coupon Code Box & Action Button */}
                   <div className="pt-2 flex flex-wrap items-center gap-4">
 
                     {/* Copy Coupon Box */}
-                    <div className="inline-flex items-center gap-2 bg-stone-950/80 backdrop-blur-md border border-amber-400/40 rounded-2xl p-2 px-3.5 shadow-lg">
-                      <Tag className="w-4 h-4 text-amber-400" />
-                      <span className="text-xs text-stone-400 font-mono">Use Code:</span>
-                      <span className="text-sm font-extrabold text-amber-300 tracking-wider font-mono">
-                        {slide.code}
-                      </span>
-                      <button
-                        onClick={() => handleCopyCode(slide.code)}
-                        className="ml-2 p-1.5 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl transition-colors text-xs font-bold flex items-center gap-1 shadow-xs"
-                        title="Copy Promo Code"
-                      >
-                        {copiedCode === slide.code ? (
-                          <>
-                            <Check className="w-3.5 h-3.5" />
-                            <span>Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                    {/* CTA Link */}
-                    {/* <a
-                      href={slide.ctaLink}
-                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-2xl shadow-xl transition-all transform hover:-translate-y-0.5"
-                    >
-                      <span>{slide.ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a> */}
+                    {slide.code && (
+                      <div className="inline-flex items-center gap-2 bg-stone-950/80 backdrop-blur-md border border-amber-400/40 rounded-2xl p-2 px-3.5 shadow-lg">
+                        <Tag className="w-4 h-4 text-amber-400" />
+                        <span className="text-xs text-stone-400 font-mono">Use Code:</span>
+                        <span className="text-sm font-extrabold text-amber-300 tracking-wider font-mono">
+                          {slide.code}
+                        </span>
+                        <button
+                          onClick={() => handleCopyCode(slide.code)}
+                          className="ml-2 p-1.5 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-xl transition-colors text-xs font-bold flex items-center gap-1 shadow-xs cursor-pointer"
+                          title="Copy Promo Code"
+                        >
+                          {copiedCode === slide.code ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" />
+                              <span>Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
 
                   </div>
 
                   {/* Validity Disclaimer */}
-                  <div className="text-[11px] text-stone-300 font-medium">
-                    * {slide.validity}
-                  </div>
+                  {slide.validity && (
+                    <div className="text-[11px] text-stone-300 font-medium">
+                      * {slide.validity}
+                    </div>
+                  )}
 
                 </div>
               </div>
@@ -153,21 +165,24 @@ export default function OfferBannerSlider() {
         </div>
 
         {/* Previous & Next Slide Controls */}
-        {/* <button
-          onClick={prevSlide}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-stone-950/60 hover:bg-stone-950 text-white border border-white/20 backdrop-blur-md transition-all"
-          aria-label="Previous Slide"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button> */}
-
-        {/* <button
-          onClick={nextSlide}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-stone-950/60 hover:bg-stone-950 text-white border border-white/20 backdrop-blur-md transition-all"
-          aria-label="Next Slide"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button> */}
+        {slides.length > 1 && (
+          <>
+            <button
+              onClick={prevSlide}
+              className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-stone-950/40 hover:bg-stone-950/70 text-white border border-white/20 backdrop-blur-md transition-all cursor-pointer"
+              aria-label="Previous Slide"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={nextSlide}
+              className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-stone-950/40 hover:bg-stone-950/70 text-white border border-white/20 backdrop-blur-md transition-all cursor-pointer"
+              aria-label="Next Slide"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </>
+        )}
 
         {/* Slide Indicators / Pagination Dots */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">

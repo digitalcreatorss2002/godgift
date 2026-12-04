@@ -20,7 +20,7 @@ export default function FeaturedProducts({
     fetchCategories().then(res => {
       if (res && Array.isArray(res) && res.length > 0) {
         const mapped = [
-          { id: 'all', label: 'All Artifacts', slug: 'all' },
+          { id: 'all', label: 'All Products', slug: 'all' },
           ...res.map(c => ({
             id: c.slug,
             label: c.name,
@@ -55,7 +55,7 @@ export default function FeaturedProducts({
   return (
     <section id="featured-products" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       
-      {/* Section Header & Subtitle */}
+      {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#EADBCA]/60 pb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-900 mb-1">
@@ -66,9 +66,6 @@ export default function FeaturedProducts({
             God Gift Arts Signature Collection
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-stone-500 max-w-sm">
-          Handcrafted spiritual oil paintings, deity brass murtis, copper puja sets & Guru Ji essentials
-        </p>
       </div>
 
       {/* Luxury Single-Row Horizontal Pill Filter Bar */}
@@ -120,7 +117,7 @@ export default function FeaturedProducts({
           }}
           className="inline-flex items-center gap-2.5 bg-white hover:bg-stone-50 text-stone-900 font-bold text-sm sm:text-base px-8 py-3.5 rounded-full border border-stone-300 shadow-xs hover:border-amber-800 transition-all group cursor-pointer"
         >
-          <span>Explore All {productsList.length}+ Artifacts</span>
+          <span>Explore All {productsList.length}+ Products</span>
           <ArrowRight className="w-4 h-4 text-amber-800 group-hover:translate-x-1 transition-transform" />
         </a>
       </div>

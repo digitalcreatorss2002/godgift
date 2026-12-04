@@ -103,7 +103,7 @@ export default function NewArrivalsPage({ onAddToCart, onQuickView, onToggleWish
           </div>
 
           <span className="text-xs text-stone-500 font-medium whitespace-nowrap">
-            Showing {filteredArrivals.length} new arrival artifacts
+            Showing {filteredArrivals.length} new arrival products
           </span>
         </div>
 
@@ -125,7 +125,7 @@ export default function NewArrivalsPage({ onAddToCart, onQuickView, onToggleWish
           <div className="text-center py-16 bg-white rounded-3xl border border-stone-200 p-8 space-y-3">
             <Sparkles className="w-10 h-10 text-amber-800 mx-auto" />
             <h3 className="font-serif font-bold text-stone-900 text-lg">No New Arrivals in this Category</h3>
-            <p className="text-xs text-stone-500">Check back soon as our master craftsmen add new sacred artifacts daily.</p>
+            <p className="text-xs text-stone-500">Check back soon as our master craftsmen add new sacred products daily.</p>
           </div>
         )}
 

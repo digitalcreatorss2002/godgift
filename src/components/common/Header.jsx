@@ -41,7 +41,7 @@ export default function Header({
       if (res && Array.isArray(res) && res.length > 0) {
         const mapped = res.map(cat => ({
           name: cat.name,
-          subtext: cat.subtitle || 'Handcrafted Devotional Artifacts',
+          subtext: cat.subtitle || 'Handcrafted Devotional Products',
           subcategories: Array.isArray(cat.subcategories) ? cat.subcategories : [],
           subSubcategories: (cat.sub_subcategories && typeof cat.sub_subcategories === 'object') ? cat.sub_subcategories : {},
           slug: cat.slug,
@@ -217,7 +217,7 @@ export default function Header({
                                                       <button
                                                         key={ssIdx}
                                                         onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(subItem)}&subsub=${encodeURIComponent(subSubItem)}`)}
-                                                        className="w-full text-left px-3 py-2 text-xs font-medium text-stone-700 hover:text-amber-950 hover:bg-stone-100/80 rounded-xl transition-all flex items-center justify-between cursor-pointer group/ss"
+                                                        className="w-full text-left px-3 py-2 text-[13px] font-medium text-stone-700 hover:text-amber-950 hover:bg-stone-100/80 rounded-xl transition-all flex items-center justify-between cursor-pointer group/ss"
                                                       >
                                                         <span className="line-clamp-1">{subSubItem}</span>
                                                         <ArrowRight className="w-3 h-3 text-stone-400 opacity-0 group-hover/ss:opacity-100 transition-all shrink-0 ml-1" />
@@ -440,12 +440,12 @@ export default function Header({
                                   • {sub}
                                 </button>
                                 {subSubs.length > 0 && (
-                                  <div className="pl-3 space-y-0.5 border-l border-stone-200">
+                                  <div className="pl-3 space-y-1 border-l border-stone-200 mt-1">
                                     {subSubs.map((subSub, ssIdx) => (
                                       <button
                                         key={ssIdx}
                                         onClick={() => handleLinkClick(`collection-${cat.slug}?sub=${encodeURIComponent(sub)}&subsub=${encodeURIComponent(subSub)}`)}
-                                        className="w-full text-left py-0.5 text-[10px] text-stone-500 hover:text-amber-900 cursor-pointer block truncate"
+                                        className="w-full text-left py-1.5 text-[13px] font-medium text-stone-700 hover:text-amber-900 cursor-pointer block truncate"
                                       >
                                         ↳ {subSub}
                                       </button>

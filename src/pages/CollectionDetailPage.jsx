@@ -217,8 +217,8 @@ export default function CollectionDetailPage({
         id: dbCat.slug,
         slug: dbCat.slug,
         title: dbCat.name,
-        subtitle: dbCat.subtitle || 'Handcrafted Devotional Artifacts',
-        description: `Explore our handcrafted collection of ${dbCat.name}. Every artifact is individually made by master artisans using traditional techniques.`,
+        subtitle: dbCat.subtitle || 'Handcrafted Devotional Products',
+        description: `Explore our handcrafted collection of ${dbCat.name}. Every product is individually made by master artisans using traditional techniques.`,
         bannerImage: dbCat.image ? getImageSrc(dbCat.image, dbCat.name) : '/col4.jpg',
         artisanOrigin: "Master Artisan Guild",
         material: "Devotional Quality",
@@ -257,7 +257,7 @@ export default function CollectionDetailPage({
     } : {
       id: raw,
       slug: raw,
-      title: fallbackTitle || "Devotional Artifacts",
+      title: fallbackTitle || "Devotional Products",
       subtitle: "Handcrafted Devotional Collection",
       description: `Explore our handcrafted ${fallbackTitle} collection, made by traditional master artisans.`,
       bannerImage: "/col4.jpg",
@@ -409,7 +409,7 @@ export default function CollectionDetailPage({
   }, [collectionProducts, activeSub, activeSubSub]);
 
   if (loading) {
-    return <PageLoader text="Loading collection artifacts..." />;
+    return <PageLoader text="Loading collection products..." />;
   }
 
   return (
@@ -455,19 +455,7 @@ export default function CollectionDetailPage({
               {activeSubSub || activeSub || info.title}
             </h1>
 
-            <p className="text-white/95 text-sm sm:text-base leading-relaxed font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-              {info.description}
-            </p>
-
             <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-white font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
-              <span className="flex items-center gap-1.5 text-stone-300 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-amber-400" />
-                Authentic Handcrafted
-              </span>
-              <span className="flex items-center gap-1.5 text-stone-300 font-semibold">
-                <Award className="w-4 h-4 text-amber-400" />
-                {info.material}
-              </span>
               <span className="flex items-center gap-1.5 text-amber-400 font-bold">
                 <Check className="w-4 h-4" />
                 {displayProducts.length} Items Available
@@ -574,11 +562,11 @@ export default function CollectionDetailPage({
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
               {activeSubSub
-                ? `Artifacts in ${activeSubSub}`
-                : (activeSub ? `Artifacts in ${activeSub}` : `Artifacts in ${info.title}`)}
+                ? `Products in ${activeSubSub}`
+                : (activeSub ? `Products in ${activeSub}` : `Products in ${info.title}`)}
             </h2>
             <p className="text-xs text-stone-500 mt-1">
-              Handcrafted artisanal artifacts ready for dispatch
+              Handcrafted artisanal products ready for dispatch
             </p>
           </div>
           <span className="text-xs font-bold text-stone-500 bg-stone-100 px-3 py-1.5 rounded-full border border-stone-200">

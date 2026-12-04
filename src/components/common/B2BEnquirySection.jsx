@@ -64,54 +64,54 @@ export default function B2BEnquirySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Corporate Gifting Container */}
-        <div className="bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+        <div className="bg-white rounded-3xl border border-amber-200/80 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-5">
           
-          {/* Left Dark Info Panel */}
-          <div className="lg:col-span-2 bg-stone-950 text-white p-8 sm:p-12 space-y-8 flex flex-col justify-between relative overflow-hidden">
-            <LotusJaaliPatternBackground className="text-amber-400/10" />
+          {/* Left Bright Info Panel */}
+          <div className="lg:col-span-2 bg-gradient-to-br from-[#FFF9EB] via-[#FFECC7] to-[#FAD89B] text-stone-900 p-8 sm:p-12 space-y-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-amber-200">
+            <LotusJaaliPatternBackground className="text-amber-600/15" />
 
             <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                <Sparkles className="w-4 h-4" />
-                <span>Corporate Gifting & Bulk Orders</span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 bg-white/80 px-3 py-1 rounded-full border border-amber-300/70">
+                <Sparkles className="w-4 h-4 text-amber-600" />
+                <span>Corporate Gifting &amp; Bulk Orders</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold leading-snug">
-                Request Corporate Gifting Quote & Sample Kit
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold leading-snug text-stone-900">
+                Request Corporate Gifting Quote &amp; Sample Kit
               </h2>
 
-              <p className="text-xs text-stone-300 leading-relaxed font-serif italic">
+              <p className="text-xs text-stone-700 leading-relaxed font-serif italic">
                 Get custom wholesale tier pricing, company logo laser printing, and 100% GST input credit invoicing. Our corporate relationship manager responds within 1 working day.
               </p>
 
-              <div className="space-y-4 pt-4 border-t border-stone-800 text-xs text-stone-300">
+              <div className="space-y-4 pt-4 border-t border-amber-300/60 text-xs text-stone-800">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Corporate Helpline</span>
-                    <a href="tel:+919211672167" className="font-bold text-white text-sm hover:text-amber-400 transition-colors">+91 92116 72167</a>
+                    <span className="text-[10px] text-amber-900/70 font-bold uppercase tracking-wider block">Corporate Helpline</span>
+                    <a href="tel:+919211672167" className="font-bold text-stone-900 text-sm hover:text-amber-700 transition-colors">+91 92116 72167</a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Corporate Email Desk</span>
-                    <a href="mailto:godgiftarts1@gmail.com" className="font-bold text-white text-sm hover:text-amber-400 transition-colors">godgiftarts1@gmail.com</a>
+                    <span className="text-[10px] text-amber-900/70 font-bold uppercase tracking-wider block">Corporate Email Desk</span>
+                    <a href="mailto:godgiftarts1@gmail.com" className="font-bold text-stone-900 text-sm hover:text-amber-700 transition-colors">godgiftarts1@gmail.com</a>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Quick Benefits Badges */}
-            <div className="relative z-10 pt-6 border-t border-stone-800 flex flex-wrap gap-2 text-[10px] font-bold text-amber-300">
-              <span className="bg-white/10 px-2.5 py-1 rounded-full border border-white/15">✓ 100% GST Invoice</span>
-              <span className="bg-white/10 px-2.5 py-1 rounded-full border border-white/15">✓ Custom Logo Printing</span>
-              <span className="bg-white/10 px-2.5 py-1 rounded-full border border-white/15">✓ Pan-India Delivery</span>
+            <div className="relative z-10 pt-6 border-t border-amber-300/60 flex flex-wrap gap-2 text-[10px] font-bold text-amber-950">
+              <span className="bg-white/90 px-2.5 py-1 rounded-full border border-amber-300 shadow-2xs">✓ 100% GST Invoice</span>
+              <span className="bg-white/90 px-2.5 py-1 rounded-full border border-amber-300 shadow-2xs">✓ Custom Logo Printing</span>
+              <span className="bg-white/90 px-2.5 py-1 rounded-full border border-amber-300 shadow-2xs">✓ Pan-India Delivery</span>
             </div>
           </div>
 
@@ -271,7 +271,7 @@ export default function B2BEnquirySection() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 bg-amber-900 hover:bg-stone-950 disabled:bg-stone-400 text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-4 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 disabled:bg-stone-400 text-white font-bold text-xs uppercase tracking-wider rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? (
                     <>

@@ -57,7 +57,7 @@ export default function HeroProductPopup({ onAddToCart, onSelectProduct }) {
 
   return (
     <div 
-      className="fixed bottom-3 right-3 left-3 sm:left-auto z-50 sm:w-[380px] bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-amber-600/30 shadow-[0_20px_60px_-15px_rgba(180,83,9,0.3)] p-3 sm:p-5 text-stone-900 transition-all duration-500 hover:shadow-[0_25px_70px_-10px_rgba(180,83,9,0.4)] group overflow-hidden"
+      className="fixed bottom-3 left-3 right-3 sm:right-auto sm:left-6 z-50 sm:w-[380px] bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-amber-600/30 shadow-[0_20px_60px_-15px_rgba(180,83,9,0.3)] p-3 sm:p-5 text-stone-900 transition-all duration-500 hover:shadow-[0_25px_70px_-10px_rgba(180,83,9,0.4)] group overflow-hidden"
       style={{
         animation: 'heroSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards'
       }}

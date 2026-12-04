@@ -87,7 +87,7 @@ export default function ArtisanalIntentionSection() {
               <span>Fresh From Our Workshop</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
-              Explore God Gift Arts Artifacts
+              Explore God Gift Arts Products
             </h3>
             <p className="text-xs text-stone-500">
               Bestselling brass murtis, oil paintings, and handcrafted festive hampers.

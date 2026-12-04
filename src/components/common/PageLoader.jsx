@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function PageLoader({ text = "Loading sacred devotional artifacts..." }) {
+export default function PageLoader({ text = "Loading sacred devotional products..." }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-bg">
       <div className="text-center space-y-4 p-8">

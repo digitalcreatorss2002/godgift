@@ -226,21 +226,52 @@ export default function App() {
   };
 
   // Cart & Product Action Handlers
-  const handleAddToCart = (product, quantity = 1) => {
+  const handleAddToCart = (product, quantity = 1, variant = null) => {
+    const sizeLabel = variant?.size || null;
+    const colorLabel = variant?.color || null;
+    const variantParts = [];
+    if (sizeLabel) variantParts.push(`Size: ${sizeLabel}`);
+    if (colorLabel) variantParts.push(`Color: ${colorLabel}`);
+    const variantLabel = variantParts.join(' | ');
+    const cartKey = variantLabel ? `${product.id}::${variantLabel}` : String(product.id);
+
+    const adjustedProduct = variant
+      ? {
+          ...product,
+          price: variant.price != null ? Number(variant.price) : Number(product.price),
+          originalPrice: variant.original_price != null
+            ? Number(variant.original_price)
+            : (product.originalPrice || product.original_price || null),
+          image: variant.image || product.image
+        }
+      : product;
+
     setCartItems(prev => {
-      const existing = prev.find(item => item.product.id === product.id);
+      const existing = prev.find(item => (item.cartKey || String(item.product.id)) === cartKey);
       return existing
-        ? prev.map(item => item.product.id === product.id ? { ...item, quantity: item.quantity + quantity } : item)
-        : [...prev, { product, quantity }];
+        ? prev.map(item =>
+            (item.cartKey || String(item.product.id)) === cartKey
+              ? { ...item, quantity: item.quantity + quantity }
+              : item
+          )
+        : [...prev, { cartKey, product: adjustedProduct, variantLabel, quantity }];
     });
   };
 
-  const handleUpdateCartQuantity = (productId, newQuantity) => {
-    setCartItems(prev => prev.map(item => item.product.id === productId ? { ...item, quantity: newQuantity } : item));
+  const handleUpdateCartQuantity = (cartKeyOrId, newQuantity) => {
+    setCartItems(prev =>
+      prev.map(item =>
+        (item.cartKey || String(item.product.id)) === String(cartKeyOrId)
+          ? { ...item, quantity: newQuantity }
+          : item
+      )
+    );
   };
 
-  const handleRemoveFromCart = (productId) => {
-    setCartItems(prev => prev.filter(item => item.product.id !== productId));
+  const handleRemoveFromCart = (cartKeyOrId) => {
+    setCartItems(prev =>
+      prev.filter(item => (item.cartKey || String(item.product.id)) !== String(cartKeyOrId))
+    );
   };
 
   const handleToggleWishlist = (product) => {
