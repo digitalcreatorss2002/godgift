@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, FileText, MapPin, Phone } from 'lucide-react';
-import { fetchCatalogues, getImageSrc } from '../../services/api';
+import { fetchCatalogues, fetchCategories, getImageSrc } from '../../services/api';
 
 const DEFAULT_CATALOGUES = [
   { id: 1, title: "Brass Idols & Murtis", file_url: "/catalogues/brass-idols-catalogue.pdf", file_size: "PDF • 4.2 MB" },
@@ -10,6 +10,7 @@ const DEFAULT_CATALOGUES = [
 
 export default function Footer({ onNavigate }) {
   const [catalogues, setCatalogues] = useState([]);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     fetchCatalogues().then(res => {
@@ -22,6 +23,12 @@ export default function Footer({ onNavigate }) {
       } else {
         // Fallback only if API completely fails or is unreachable
         setCatalogues(DEFAULT_CATALOGUES);
+      }
+    });
+
+    fetchCategories().then(res => {
+      if (res && Array.isArray(res)) {
+        setCategories(res);
       }
     });
   }, []);
@@ -72,24 +79,35 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Column 2: Collections */}
+          {/* Column 2: Main Categories */}
           <div className="space-y-3">
             <h3 className="text-sm font-serif font-bold text-white uppercase tracking-wider">
-              Quick Collections
+              Categories
             </h3>
             <ul className="space-y-1.5 text-xs text-stone-400">
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Diyas</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Ghee Baati</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Oil Paintings</a></li>
-              <li><a href="#corporate-gifting" onClick={(e) => handleNav(e, 'corporate-gifting')} className="hover:text-amber-400 transition-colors">B2B Bulk Corporate</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Candles</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Diffusers</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Crinkle Shredded Paper</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Christmas</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">New Year Items</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Holi</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Rakhi</a></li>
-              <li><a href="#shop" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors">Diwali</a></li>
+              {categories.length > 0 ? (
+                categories.map((cat) => (
+                  <li key={cat.id || cat.slug}>
+                    <a
+                      href={`#collection-${cat.slug}`}
+                      onClick={(e) => handleNav(e, `collection-${cat.slug}`)}
+                      className="hover:text-amber-400 transition-colors"
+                    >
+                      {cat.name}
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <li>
+                  <a
+                    href="#categories"
+                    onClick={(e) => handleNav(e, 'categories')}
+                    className="hover:text-amber-400 transition-colors"
+                  >
+                    Browse All Categories
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
